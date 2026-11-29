@@ -213,36 +213,34 @@ render('All');
 <button type="button" id="sm-close" aria-label="Close" style="flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #dfe1e4; background: #ffffff; color: #111214; cursor: pointer; font-size: 22px; line-height: 1">×</button>
 </div>
 <div id="sm-list" style="padding: 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 16px"></div>
-<div id="sm-player" hidden style="padding: 20px">
-<button type="button" id="sm-back" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #dfe1e4; background: #ffffff; color: #111214; font: 600 15px Inter, sans-serif; cursor: pointer; margin-bottom: 14px">← All samples</button>
-<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
-<video id="sm-video" controls playsinline preload="metadata" style="aspect-ratio: 9 / 16; flex: 0 1 360px; width: 100%; max-height: 70vh; border-radius: 12px; background: #111214"></video>
-<div style="flex: 1 1 240px"><h3 id="sm-name" style="margin: 0 0 6px; font-size: 22px"></h3><p id="sm-desc" style="margin: 0 0 18px; color: #4a4d53"></p>
-<a href="#contact" id="sm-order" style="display: inline-block; background: #1a7f45; color: #ffffff; text-decoration: none; padding: 13px 22px; border-radius: 999px; font-weight: 600">Order this design</a>
-<p style="margin: 14px 0 0; font-size: 14px; color: #4a4d53">Samples use made-up names and dates. Yours will have your own details, photos and music.</p></div>
-</div>
-</div>
 </dialog>
 <script>
 {
 const SAMPLES=[{"g": "Made by MS Video World", "t": "Asna weds Badr", "d": "Rukhsati and Valima invitation with a floral arch and Allah calligraphy", "img": "samples/asna-badr.jpg", "vid": "samples/asna-badr.mp4", "code": "MS001"}, {"g": "Made by MS Video World", "t": "Azam Shareef wedding", "d": "Blue roses, gold rings and a couple monogram for a family invitation", "img": "samples/azam-shareef.jpg", "vid": "samples/azam-shareef.mp4", "code": "MS002"}, {"g": "Made by MS Video World", "t": "Nikah invitation", "d": "Illustrated couple under a floral arch with Bismillah and petals", "img": "samples/nikah-template.jpg", "vid": "samples/nikah-template.mp4", "code": "MS003"}, {"g": "More designs", "t": "Rose Gold", "d": "Roses and a gold ring, with photo frames for the couple", "img": "https://res.cloudinary.com/k9jewuf0/image/upload/v1795892882/invites/templates/rose_gold.jpg", "vid": "https://res.cloudinary.com/k9jewuf0/video/upload/v1795906039/invites/templates/rose_gold_sample.mp4", "code": "MS004"}, {"g": "More designs", "t": "Nikah Noor", "d": "Pearl and gold arch, swaying lanterns and a crescent moon", "img": "https://res.cloudinary.com/k9jewuf0/image/upload/v1795892902/invites/templates/nikah_noor.jpg", "vid": "https://res.cloudinary.com/k9jewuf0/video/upload/v1795906468/invites/templates/nikah_noor_sample.mp4", "code": "MS005"}, {"g": "More designs", "t": "Golden Doors", "d": "Golden jali doors open onto a marble courtyard", "img": "https://res.cloudinary.com/k9jewuf0/image/upload/v1795892896/invites/templates/golden_doors.jpg", "vid": "https://res.cloudinary.com/k9jewuf0/video/upload/v1795906330/invites/templates/golden_doors_sample.mp4", "code": "MS006"}, {"g": "More designs", "t": "Mughal Courtyard", "d": "The couple in ivory and gold under a crescent moon", "img": "https://res.cloudinary.com/k9jewuf0/image/upload/v1795896954/invites/templates/il_mughal_courtyard.jpg", "vid": "https://res.cloudinary.com/k9jewuf0/video/upload/v1795901854/invites/templates/il_mughal_courtyard_sample.mp4", "code": "MS007"}, {"g": "More designs", "t": "Mehndi Marigold", "d": "Mehndi green with marigold garlands and falling petals", "img": "https://res.cloudinary.com/k9jewuf0/image/upload/v1795892910/invites/templates/mehndi_marigold.jpg", "vid": "https://res.cloudinary.com/k9jewuf0/video/upload/v1795906614/invites/templates/mehndi_marigold_sample.mp4", "code": "MS008"}, {"g": "More designs", "t": "Royal Valima", "d": "Royal maroon with a chandelier and drifting rose petals", "img": "https://res.cloudinary.com/k9jewuf0/image/upload/v1795892916/invites/templates/valima_royal.jpg", "vid": "https://res.cloudinary.com/k9jewuf0/video/upload/v1795906774/invites/templates/valima_royal_sample.mp4", "code": "MS009"}, {"g": "More designs", "t": "Confetti Night", "d": "Birthday: navy sky, colourful confetti and a gold frame", "img": "https://res.cloudinary.com/k9jewuf0/image/upload/v1795778371/invites/templates/birthday_confetti.jpg", "vid": "https://res.cloudinary.com/k9jewuf0/video/upload/v1795907469/invites/templates/birthday_confetti_sample.mp4", "code": "MS010"}];
-const dlg=document.getElementById('samples'),list=document.getElementById('sm-list'),player=document.getElementById('sm-player'),vid=document.getElementById('sm-video');
+const dlg=document.getElementById('samples'),list=document.getElementById('sm-list');
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-list.innerHTML=SAMPLES.map((x,i)=>(i===0||SAMPLES[i-1].g!==x.g?`<h3 style="grid-column: 1 / -1; margin: ${i?'12px':'0'} 0 0; font-size: 18px">${esc(x.g)}</h3>`:'')+`<button type="button" data-i="${i}" style="text-align: left; border: 1px solid #dfe1e4; border-radius: 12px; padding: 0; background: #ffffff; cursor: pointer; overflow: hidden; font: inherit; color: inherit">
-<span style="display: block; position: relative; aspect-ratio: 9 / 16; background: #eeeff1"><img src="${esc(x.img)}" alt="" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block">
-<span style="position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(17,18,20,.72); display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span>
-<span style="position: absolute; left: 8px; top: 8px; background: #111214; color: #ffffff; font-size: 13px; font-weight: 600; padding: 3px 9px; border-radius: 999px">${esc(x.code)}</span></span>
-<span style="display: block; padding: 10px 12px"><strong style="display: block; font-size: 16px">${esc(x.t)}</strong><span style="font-size: 14px; color: #4a4d53">${esc(x.d)}</span></span></button>`).join('');
-const showList=()=>{vid.pause();vid.removeAttribute('src');vid.load();player.hidden=true;list.hidden=false;};
-list.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const x=SAMPLES[+b.dataset.i];
-document.getElementById('sm-name').textContent=x.code+' · '+x.t;window.smCode=x.code;document.getElementById('sm-desc').textContent=x.d;
-vid.poster=x.img;vid.src=x.vid;list.hidden=true;player.hidden=false;vid.play().catch(()=>{});});
-document.getElementById('sm-back').addEventListener('click',showList);
+const poster=(x,i)=>`<button type="button" class="sm-play" data-i="${i}" aria-label="Play ${esc(x.code)} ${esc(x.t)}" style="position: absolute; inset: 0; border: 0; padding: 0; margin: 0; background: transparent; cursor: pointer">
+<img src="${esc(x.img)}" alt="" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block">
+<span style="position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(17,18,20,.72); display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span></button>`;
+list.innerHTML=SAMPLES.map((x,i)=>(i===0||SAMPLES[i-1].g!==x.g?`<h3 style="grid-column: 1 / -1; margin: ${i?'12px':'0'} 0 0; font-size: 18px">${esc(x.g)}</h3>`:'')+`<div style="border: 1px solid #dfe1e4; border-radius: 12px; overflow: hidden; background: #ffffff; display: flex; flex-direction: column">
+<div class="sm-media" data-i="${i}" style="position: relative; aspect-ratio: 9 / 16; background: #111214">${poster(x,i)}
+<span style="position: absolute; left: 8px; top: 8px; z-index: 1; pointer-events: none; background: #111214; color: #ffffff; font-size: 13px; font-weight: 600; padding: 3px 9px; border-radius: 999px">${esc(x.code)}</span></div>
+<div style="padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; flex: 1"><div><strong style="display: block; font-size: 16px">${esc(x.t)}</strong><span style="font-size: 14px; color: #4a4d53">${esc(x.d)}</span></div>
+<a href="#contact" class="sm-order" data-i="${i}" style="margin-top: auto; text-align: center; background: #1a7f45; color: #ffffff; text-decoration: none; padding: 10px; border-radius: 999px; font-weight: 600; font-size: 15px">Order ${esc(x.code)}</a></div></div>`).join('');
+const stopAll=()=>{list.querySelectorAll('.sm-media video').forEach(v=>{v.pause();const box=v.parentElement;const i=+box.dataset.i;v.remove();box.insertAdjacentHTML('afterbegin',poster(SAMPLES[i],i));});};
+list.addEventListener('click',e=>{
+const pl=e.target.closest('.sm-play');
+if(pl){const i=+pl.dataset.i,box=pl.parentElement;stopAll();box.querySelector('.sm-play').remove();
+const v=document.createElement('video');v.src=SAMPLES[i].vid;v.poster=SAMPLES[i].img;v.controls=true;v.playsInline=true;v.setAttribute('playsinline','');
+v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#111214';box.prepend(v);v.play().catch(()=>{});return;}
+const o=e.target.closest('.sm-order');
+if(o){const x=SAMPLES[+o.dataset.i];stopAll();dlg.close();const sel=document.getElementById('f-type');if(sel)sel.value='WhatsApp invitation video';
+const m=document.getElementById('f-msg');if(m&&!m.value.includes(x.code))m.value=('Design '+x.code+'. '+m.value).trim();}
+});
 document.getElementById('sm-close').addEventListener('click',()=>dlg.close());
-document.getElementById('sm-order').addEventListener('click',()=>{dlg.close();const s=document.getElementById('f-type');if(s)s.value='WhatsApp invitation video';const m=document.getElementById('f-msg');if(m&&window.smCode&&!m.value.includes(window.smCode))m.value=('Design '+window.smCode+'. '+m.value).trim();});
-dlg.addEventListener('close',showList);
+dlg.addEventListener('close',stopAll);
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
-window.openSamples=()=>{showList();dlg.showModal();};
+window.openSamples=()=>dlg.showModal();
 }
 </script>
 </body>
