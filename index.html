@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+dialog::backdrop{background:rgba(10,11,12,.7)}
 body{margin:0;background:#ffffff}
 *{box-sizing:border-box;min-width:0}
 a{color:#e5262b}a:hover{color:#b81b20}
@@ -176,7 +177,7 @@ const SERVICES=[
       { kind: 'Video', title: 'Music videos and reels', desc: 'Short-form content for Instagram, YouTube and WhatsApp status.', incl: 'Vertical and wide formats, colour grade' },
       { kind: 'Video', title: 'Drone and aerial', desc: 'Sweeping aerial shots of venues, properties and outdoor events.', incl: '4K aerial video and stills, where permitted' },
       { kind: 'Video', title: 'Live streaming', desc: 'Stream your event so family and guests far away can watch live.', incl: 'YouTube or private link, LED screen feed' },
-      { kind: 'Video', title: 'WhatsApp video invitations', desc: 'Animated invitation videos for weddings, birthdays and functions, made to share on WhatsApp.', incl: 'Your photos, names, date and venue, music' },
+      { kind: 'Video', title: 'WhatsApp video invitations', desc: 'Animated invitation videos for weddings, birthdays and functions, made to share on WhatsApp.', incl: 'Your photos, names, date and venue, music', samples: true },
       { kind: 'Video', title: 'Editing and post-production', desc: 'Send us your footage and we cut, grade, mix and title it.', incl: 'Colour, sound, motion titles, subtitles' },
       { kind: 'Photo', title: 'Wedding photography', desc: 'Candid and traditional coverage from getting ready to the reception.', incl: 'Edited gallery, album design' },
       { kind: 'Photo', title: 'Pre-wedding shoots', desc: 'Relaxed, story-driven couple shoots at a location you love.', incl: 'Location scouting, outfit guidance' },
@@ -197,10 +198,50 @@ ${s.kind==="Video"?VID:PHO}
 <h3 style="margin: 6px 0 0; font-size: 19px; line-height: 1.25">${esc(s.title)}</h3>
 <p style="margin: 0; color: #4a4d53; font-size: 15px">${esc(s.desc)}</p>
 <p style="margin: auto 0 0; padding-top: 10px; border-top: 1px solid #eeeff1; font-size: 14px; color: #111214">${esc(s.incl)}</p>
+${s.samples?`<button type="button" class="see-samples" style="margin-top: 4px; min-height: 44px; border: 0; border-radius: 999px; background: #1a7f45; color: #ffffff; font: 600 15px Inter, system-ui, sans-serif; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>See sample invitations</button>`:''}
 </article>`).join('');
 tabs.forEach(b=>{const on=b.dataset.f===f;b.setAttribute('aria-pressed',on);b.style.background=on?'#111214':'transparent';b.style.color=on?'#fff':'#111214';});};
 tabs.forEach(b=>b.addEventListener('click',()=>render(b.dataset.f)));
+grid.addEventListener('click',e=>{if(e.target.closest('.see-samples'))window.openSamples&&window.openSamples();});
 render('All');
+}
+</script>
+<dialog id="samples" aria-labelledby="sm-title" style="border: 0; border-radius: 16px; padding: 0; width: min(960px, calc(100vw - 24px)); max-height: calc(100vh - 24px); background: #ffffff; color: #111214">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px; border-bottom: 1px solid #eeeff1; position: sticky; top: 0; background: #ffffff; z-index: 1">
+<div><h2 id="sm-title" style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 800; font-size: 32px; line-height: 1.05">Sample WhatsApp invitations</h2>
+<p style="margin: 2px 0 0; color: #4a4d53; font-size: 15px">Tap a design to watch the full invitation.</p></div>
+<button type="button" id="sm-close" aria-label="Close" style="flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #dfe1e4; background: #ffffff; color: #111214; cursor: pointer; font-size: 22px; line-height: 1">×</button>
+</div>
+<div id="sm-list" style="padding: 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 16px"></div>
+<div id="sm-player" hidden style="padding: 20px">
+<button type="button" id="sm-back" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #dfe1e4; background: #ffffff; color: #111214; font: 600 15px Inter, sans-serif; cursor: pointer; margin-bottom: 14px">← All samples</button>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<video id="sm-video" controls playsinline preload="metadata" style="aspect-ratio: 9 / 16; flex: 0 1 360px; width: 100%; max-height: 70vh; border-radius: 12px; background: #111214"></video>
+<div style="flex: 1 1 240px"><h3 id="sm-name" style="margin: 0 0 6px; font-size: 22px"></h3><p id="sm-desc" style="margin: 0 0 18px; color: #4a4d53"></p>
+<a href="#contact" id="sm-order" style="display: inline-block; background: #1a7f45; color: #ffffff; text-decoration: none; padding: 13px 22px; border-radius: 999px; font-weight: 600">Order this design</a>
+<p style="margin: 14px 0 0; font-size: 14px; color: #4a4d53">Samples use made-up names and dates. Yours will have your own details, photos and music.</p></div>
+</div>
+</div>
+</dialog>
+<script>
+{
+const SAMPLES=[{"t": "Nikah Noor", "d": "Pearl and gold arch, swaying lanterns and a crescent moon", "img": "https://res.cloudinary.com/k9jewuf0/image/upload/v1795892902/invites/templates/nikah_noor.jpg", "vid": "https://res.cloudinary.com/k9jewuf0/video/upload/v1795906468/invites/templates/nikah_noor_sample.mp4"}, {"t": "Golden Doors", "d": "Golden jali doors open onto a marble courtyard", "img": "https://res.cloudinary.com/k9jewuf0/image/upload/v1795892896/invites/templates/golden_doors.jpg", "vid": "https://res.cloudinary.com/k9jewuf0/video/upload/v1795906330/invites/templates/golden_doors_sample.mp4"}, {"t": "Mughal Courtyard", "d": "The couple in ivory and gold under a crescent moon", "img": "https://res.cloudinary.com/k9jewuf0/image/upload/v1795896954/invites/templates/il_mughal_courtyard.jpg", "vid": "https://res.cloudinary.com/k9jewuf0/video/upload/v1795901854/invites/templates/il_mughal_courtyard_sample.mp4"}, {"t": "Mehndi Marigold", "d": "Mehndi green with marigold garlands and falling petals", "img": "https://res.cloudinary.com/k9jewuf0/image/upload/v1795892910/invites/templates/mehndi_marigold.jpg", "vid": "https://res.cloudinary.com/k9jewuf0/video/upload/v1795906614/invites/templates/mehndi_marigold_sample.mp4"}, {"t": "Royal Valima", "d": "Royal maroon with a chandelier and drifting rose petals", "img": "https://res.cloudinary.com/k9jewuf0/image/upload/v1795892916/invites/templates/valima_royal.jpg", "vid": "https://res.cloudinary.com/k9jewuf0/video/upload/v1795906774/invites/templates/valima_royal_sample.mp4"}, {"t": "Confetti Night", "d": "Birthday: navy sky, colourful confetti and a gold frame", "img": "https://res.cloudinary.com/k9jewuf0/image/upload/v1795778371/invites/templates/birthday_confetti.jpg", "vid": "https://res.cloudinary.com/k9jewuf0/video/upload/v1795907469/invites/templates/birthday_confetti_sample.mp4"}];
+const dlg=document.getElementById('samples'),list=document.getElementById('sm-list'),player=document.getElementById('sm-player'),vid=document.getElementById('sm-video');
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+list.innerHTML=SAMPLES.map((x,i)=>`<button type="button" data-i="${i}" style="text-align: left; border: 1px solid #dfe1e4; border-radius: 12px; padding: 0; background: #ffffff; cursor: pointer; overflow: hidden; font: inherit; color: inherit">
+<span style="display: block; position: relative; aspect-ratio: 9 / 16; background: #eeeff1"><img src="${esc(x.img)}" alt="" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block">
+<span style="position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(17,18,20,.72); display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span></span>
+<span style="display: block; padding: 10px 12px"><strong style="display: block; font-size: 16px">${esc(x.t)}</strong><span style="font-size: 14px; color: #4a4d53">${esc(x.d)}</span></span></button>`).join('');
+const showList=()=>{vid.pause();vid.removeAttribute('src');vid.load();player.hidden=true;list.hidden=false;};
+list.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const x=SAMPLES[+b.dataset.i];
+document.getElementById('sm-name').textContent=x.t;document.getElementById('sm-desc').textContent=x.d;
+vid.poster=x.img;vid.src=x.vid;list.hidden=true;player.hidden=false;vid.play().catch(()=>{});});
+document.getElementById('sm-back').addEventListener('click',showList);
+document.getElementById('sm-close').addEventListener('click',()=>dlg.close());
+document.getElementById('sm-order').addEventListener('click',()=>{dlg.close();const s=document.getElementById('f-type');if(s)s.value='WhatsApp invitation video';});
+dlg.addEventListener('close',showList);
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+window.openSamples=()=>{showList();dlg.showModal();};
 }
 </script>
 </body>
