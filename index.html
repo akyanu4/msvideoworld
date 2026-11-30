@@ -22,252 +22,301 @@
 <meta name="twitter:description" content="Cinematography, traditional video and photography, pre-wedding teasers, reels and WhatsApp invitations.">
 <meta name="twitter:image" content="https://msvideoworld.vercel.app/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-dialog::backdrop{background:rgba(10,11,12,.7)}
-body{margin:0;background:#ffffff}
+/* VOICE bright, friendly studio for weddings, functions and reels
+   IDEA a phone screen playing the invitation, the thing customers actually receive and share
+   PICTURE MS001 playing muted in a large phone frame, tilted, with sticker labels around it
+   COLOUR white ground, ink #16121a, magenta #d61f74 accent, blush #fdecf4 bands, teal #0e8f86 for WhatsApp moments
+   TYPE Plus Jakarta Sans 800 headings + 400/500 text
+   LAYOUT laptop: text left, phone right in the hero; cards in 3-4 columns. Phone: title, video, buttons, then single column */
+:root{--ink:#16121a;--muted:#5e5663;--line:#ece6ee;--accent:#d61f74;--accent-d:#ad145b;--blush:#fdecf4;--wa:#128c7e;--card:#ffffff}
 *{box-sizing:border-box;min-width:0}
-a{color:#e5262b}a:hover{color:#b81b20}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #e5262b;outline-offset:2px}
-@keyframes rec{0%,60%{opacity:1}61%,100%{opacity:.25}}
-@media (prefers-reduced-motion: reduce){.recdot{animation:none !important}}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--accent)}
+img,video{max-width:100%}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.2vw,48px);font-weight:800}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(56px,8vw,104px) 0}
+.lead{font-size:18px;color:var(--muted);max-width:36em;margin:14px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:0;font:700 16px "Plus Jakarta Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .25s,background .2s}
+.btn:hover{transform:translateY(-3px) scale(1.03)}
+.btn-main{background:var(--accent);color:#fff;box-shadow:0 10px 24px -10px rgba(214,31,116,.7)}
+.btn-main:hover{background:var(--accent-d);color:#fff}
+.btn-ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-wa:hover{color:#fff}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:800;font-size:20px;letter-spacing:-.02em}
+.brand i{width:36px;height:36px;border-radius:12px;background:var(--accent);display:grid;place-items:center;transform:rotate(-8deg)}
+.links{display:flex;align-items:center;gap:4px 22px;flex-wrap:wrap}
+.links a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 0}
+.links a:hover{color:var(--accent)}
+.links .btn{min-height:44px;padding:0 18px;font-size:15px;color:#fff}
+/* hero */
+.hero{padding:clamp(36px,6vw,80px) 0 clamp(48px,7vw,96px);background:radial-gradient(70% 90% at 85% 30%,var(--blush),transparent 70%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(40px,5.2vw,64px);font-weight:800}
+.hero h1 span{color:var(--accent)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 30px;padding:0;list-style:none}
+.tags li{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600;font-size:15px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.stage{position:relative;display:grid;place-items:center;padding:20px 0}
+.phone{position:relative;width:min(300px,72vw);aspect-ratio:9/18.5;border-radius:44px;background:var(--ink);padding:12px;box-shadow:0 40px 70px -30px rgba(22,18,26,.55);transform:rotate(4deg);transition:transform .6s cubic-bezier(.34,1.56,.64,1)}
+.phone:hover{transform:rotate(0) scale(1.02)}
+.phone video{width:100%;height:100%;object-fit:cover;border-radius:33px;display:block;background:#2a2230}
+.phone::before{content:"";position:absolute;top:22px;left:50%;width:80px;height:22px;margin-left:-40px;border-radius:999px;background:var(--ink);z-index:1}
+.sticker{position:absolute;background:#fff;border-radius:16px;padding:10px 14px;font-weight:700;font-size:14px;box-shadow:0 14px 30px -14px rgba(22,18,26,.35);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.sticker b{width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block}
+.s1{left:0;top:16%;transform:rotate(-6deg)}
+.s2{right:0;bottom:18%;transform:rotate(5deg)}
+.s2 b{background:var(--wa)}
+/* services */
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:32px}
+.tabs{display:flex;gap:6px;background:var(--blush);padding:6px;border-radius:999px}
+.tab{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:transparent;color:var(--ink);font:700 15px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--accent);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px}
+.svc{background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:transform .45s cubic-bezier(.34,1.56,.64,1),box-shadow .3s,border-color .3s}
+.svc:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 24px 40px -24px rgba(214,31,116,.45);border-color:#f6c3da}
+.svc .ic{width:52px;height:52px;border-radius:16px;background:var(--blush);color:var(--accent);display:grid;place-items:center}
+.svc.wa .ic{background:#e3f5f2;color:var(--wa)}
+.svc h3{font-size:20px;font-weight:800;margin-top:6px}
+.svc p{margin:0;color:var(--muted);font-size:15px}
+.svc .incl{margin-top:auto;padding-top:12px;border-top:1.5px dashed var(--line);font-size:14px;color:var(--ink);font-weight:500}
+.svc .btn{min-height:46px;font-size:15px;margin-top:4px}
+.kind{font-size:13px;font-weight:700;color:var(--accent);background:var(--blush);border-radius:999px;padding:3px 10px;align-self:flex-start}
+/* packages */
+.pk{background:var(--blush)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px;margin-top:32px}
+.plan{background:#fff;border-radius:28px;padding:30px;display:flex;flex-direction:column;gap:14px;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.plan:hover{transform:translateY(-6px)}
+.plan.hot{background:var(--ink);color:#fff}
+.plan h3{font-size:24px;font-weight:800}
+.plan .price{font-size:15px;font-weight:700;color:var(--accent)}
+.plan.hot .price{color:#ff8cc0}
+.plan ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.plan li{padding-left:28px;position:relative}
+.plan li::before{content:"";position:absolute;left:0;top:5px;width:16px;height:16px;border-radius:50%;background:var(--accent);box-shadow:inset 0 0 0 4px #fff}
+.plan.hot li::before{box-shadow:inset 0 0 0 4px var(--ink)}
+.plan .btn{margin-top:auto}
+.pill{align-self:flex-start;background:var(--accent);color:#fff;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px;margin-top:32px;counter-reset:s}
+.step{border-radius:24px;border:1.5px solid var(--line);padding:24px}
+.step h3{font-size:20px;font-weight:800;display:flex;align-items:center;gap:12px}
+.step h3 i{width:40px;height:40px;border-radius:12px;background:var(--blush);color:var(--accent);display:grid;place-items:center;font-style:normal}
+.step p{margin:10px 0 0;color:var(--muted);font-size:15px}
+/* contact */
+.contact{background:var(--ink);color:#fff;border-radius:36px;margin:0 max(2vw,8px);padding:clamp(36px,6vw,72px) 0}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:start}
+.contact .lead{color:#cfc6d3}
+.facts{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-direction:column;gap:14px}
+.facts li{display:flex;gap:14px;align-items:center;font-size:17px}
+.facts i{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.1);display:grid;place-items:center;flex:none}
+.facts a{color:#fff;font-weight:700;white-space:nowrap}
+.facts small{display:block;color:#a99fae;font-size:13px}
+form{background:#fff;color:var(--ink);border-radius:28px;padding:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.full{grid-column:1/-1}
+input,select,textarea{font:16px "Plus Jakarta Sans",sans-serif;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:#faf7fb;color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);background:#fff}
+textarea{resize:vertical}
+.note{margin:-4px 0 0;font-size:14px;color:var(--muted)}
+footer{padding:28px 0 96px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.float{position:fixed;right:18px;bottom:18px;z-index:30;width:60px;height:60px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(18,140,126,.7);transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.float:hover{transform:scale(1.1) rotate(-8deg);color:#fff}
+/* samples dialog */
+dialog{border:0;border-radius:28px;padding:0;width:min(1000px,calc(100vw - 24px));max-height:calc(100vh - 24px);background:#fff;color:var(--ink)}
+dialog::backdrop{background:rgba(22,18,26,.6);backdrop-filter:blur(4px)}
+.dh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 24px;border-bottom:1.5px solid var(--line);position:sticky;top:0;background:#fff;z-index:2}
+.dh h2{font-size:28px}
+.dh p{margin:2px 0 0;color:var(--muted);font-size:15px}
+.x{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--blush);color:var(--ink);font-size:22px;cursor:pointer}
+#sm-list{padding:20px 24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:16px}
+#sm-list h3{grid-column:1/-1;font-size:18px;font-weight:800}
+.qi{padding:0 24px 24px}
+.qi h3{font-size:18px;font-weight:800;margin:0 0 12px}
+@media (max-width:860px){.hero .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}.stage{order:0}}
+@media (max-width:600px){.links a:not(.btn){display:none}.s1{left:-4px}.s2{right:-4px}form{grid-template-columns:minmax(0,1fr);padding:20px}.contact{border-radius:28px}}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important}}
 </style>
 </head>
 <body>
-<div style="font-family: Inter, system-ui, sans-serif; color: #111214; font-size: 16px; line-height: 1.55; width: 100%">
-
-<!-- NAV -->
-<header style="background: #111214; color: #ffffff; padding: 18px max(5vw,16px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<a href="#top" style="display: flex; align-items: center; gap: 10px; color: #ffffff; text-decoration: none">
-<span style="width: 38px; height: 38px; border-radius: 50%; border: 2px solid #ffffff; display: flex; align-items: center; justify-content: center"><span style="width: 14px; height: 14px; border-radius: 50%; background: #e5262b"></span></span>
-<span style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 800; font-size: 26px; letter-spacing: .01em">MS Video World</span>
-</a>
-<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px 22px; align-items: center">
-<a href="#services" style="color: #d9dadd; text-decoration: none; padding: 10px 0">Services</a>
-<a href="#packages" style="color: #d9dadd; text-decoration: none; padding: 10px 0">Packages</a>
-<a href="#process" style="color: #d9dadd; text-decoration: none; padding: 10px 0">How we work</a>
-<a href="#contact" style="color: #111214; background: #ffffff; text-decoration: none; padding: 10px 18px; border-radius: 999px; font-weight: 600">Book a shoot</a>
+<header class="nav">
+<div class="wrap">
+<a class="brand" href="#top" aria-label="MS Video World home"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i>MS Video World</a>
+<nav class="links" aria-label="Main">
+<a href="#services">Services</a>
+<a href="#packages">Packages</a>
+<a href="#process">How we work</a>
+<a class="btn btn-main" href="#contact">Book a shoot</a>
 </nav>
+</div>
 </header>
 
-<!-- HERO -->
-<section id="top" style="background: #111214; color: #ffffff; padding: clamp(28px,4vw,64px) max(5vw,16px) clamp(40px,5vw,80px)">
-<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
-<div style="flex: 1 1 380px">
-<h1 style="margin: 0 0 20px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 800; font-size: clamp(48px,6vw,84px); line-height: 1; letter-spacing: -.01em; text-wrap: balance">Video and photography for every moment worth keeping</h1>
-<p style="margin: 0 0 28px; font-size: 18px; color: #c4c6ca; max-width: 34em">Weddings, events, portraits, brand films and aerial shots. MS Video World films it, photographs it and edits it into something you will watch again and again.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px">
-<a href="#services" style="background: #e5262b; color: #ffffff; text-decoration: none; padding: 14px 24px; border-radius: 999px; font-weight: 600">See our services</a>
-<a href="#contact" style="border: 1.5px solid #5b5e64; color: #ffffff; text-decoration: none; padding: 14px 24px; border-radius: 999px; font-weight: 600">Get a quote</a>
+<main id="top">
+<section class="hero">
+<div class="wrap">
+<div>
+<h1>Your big day, <span>beautifully</span> filmed and shared</h1>
+<p class="lead">Cinematography, traditional video and photography, pre-wedding teasers, reels and WhatsApp video invitations by Moosa and the MS Video World team.</p>
+<ul class="tags" aria-label="What we do"><li>Cinematography</li><li>Traditional video</li><li>Photography</li><li>Pre-wedding teasers</li><li>Reels</li><li>WhatsApp invitations</li></ul>
+<div class="ctas">
+<button type="button" class="btn btn-main" data-open-samples>See invitation samples</button>
+<a class="btn btn-ghost" href="https://wa.me/919700760610" target="_blank" rel="noopener">Chat on WhatsApp</a>
 </div>
 </div>
-<!-- viewfinder picture -->
-<div style="flex: 1.25 1 440px; position: relative; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; background: #1d2a33">
-<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMax slice" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true">
-<defs>
-<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3f63"></stop><stop offset="1" stop-color="#f08a5d"></stop></linearGradient>
-<linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e67a55"></stop><stop offset="1" stop-color="#2a3550"></stop></linearGradient>
-</defs>
-<rect width="800" height="500" fill="url(#sky)"></rect>
-<circle cx="520" cy="300" r="70" fill="#ffd3a1"></circle>
-<path d="M0 330 L120 230 L210 300 L330 190 L460 310 L560 240 L680 320 L800 260 L800 360 L0 360Z" fill="#7b5a7a"></path>
-<path d="M0 350 L90 300 L200 345 L300 290 L420 350 L540 300 L650 350 L800 310 L800 380 L0 380Z" fill="#4c3d5e"></path>
-<rect y="372" width="800" height="128" fill="url(#lake)"></rect>
-<rect x="470" y="386" width="100" height="5" fill="#ffd3a1" opacity=".7"></rect>
-<rect x="490" y="400" width="60" height="4" fill="#ffd3a1" opacity=".5"></rect>
-<path d="M0 420 C160 400 260 440 400 430 C560 420 680 450 800 430 L800 500 L0 500Z" fill="#161c28"></path>
-<!-- couple silhouette -->
-<g fill="#111214">
-<circle cx="250" cy="352" r="11"></circle><path d="M238 366 h24 l6 70 h-36z"></path>
-<circle cx="282" cy="356" r="10"></circle><path d="M272 368 h20 l18 68 h-56z"></path>
-<path d="M258 384 l18 -4 l2 6 l-18 4z"></path>
-</g>
-</svg>
-<!-- overlays -->
-<div aria-hidden="true" style="position: absolute; inset: 18px; pointer-events: none">
-<div style="position: absolute; left: 0; top: 0; width: 34px; height: 34px; border-left: 3px solid #ffffff; border-top: 3px solid #ffffff"></div>
-<div style="position: absolute; right: 0; top: 0; width: 34px; height: 34px; border-right: 3px solid #ffffff; border-top: 3px solid #ffffff"></div>
-<div style="position: absolute; left: 0; bottom: 0; width: 34px; height: 34px; border-left: 3px solid #ffffff; border-bottom: 3px solid #ffffff"></div>
-<div style="position: absolute; right: 0; bottom: 0; width: 34px; height: 34px; border-right: 3px solid #ffffff; border-bottom: 3px solid #ffffff"></div>
-<div style="position: absolute; left: 50%; top: 50%; width: 28px; height: 28px; margin: -14px 0 0 -14px; border: 1.5px solid rgba(255,255,255,.8); border-radius: 50%"></div>
-<div style="position: absolute; left: 16px; top: 12px; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; color: #ffffff; text-shadow: 0 1px 2px rgba(0,0,0,.5)"><span class="recdot" style="width: 12px; height: 12px; border-radius: 50%; background: #e5262b; animation: rec 1.2s steps(1) infinite"></span>REC 00:12:48</div>
-<div style="position: absolute; right: 16px; top: 12px; font-weight: 600; font-size: 14px; color: #ffffff; text-shadow: 0 1px 2px rgba(0,0,0,.5)">4K · 24 fps</div>
-<div style="position: absolute; left: 16px; bottom: 12px; font-size: 13px; color: #ffffff; text-shadow: 0 1px 2px rgba(0,0,0,.5)">f/2.8 · 1/50 · ISO 400</div>
-</div>
+<div class="stage">
+<div class="phone"><video src="samples/asna-badr.mp4" poster="samples/asna-badr.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Sample WhatsApp invitation made by MS Video World"></video></div>
+<span class="sticker s1"><b></b>Made by MS Video World</span>
+<span class="sticker s2"><b></b>Ready for WhatsApp</span>
 </div>
 </div>
 </section>
 
-<!-- SERVICES -->
-<section id="services" style="padding: clamp(40px,5vw,88px) max(5vw,16px)">
-<div style="max-width: 1240px; margin: 0 auto">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 32px">
-<div style="flex: 1 1 420px">
-<h2 style="margin: 0 0 8px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 800; font-size: clamp(36px,4vw,52px); line-height: 1.05">Our services</h2>
-<p style="margin: 0; color: #4a4d53; max-width: 40em">Thirteen ways we can help, from a single portrait session to full multi-camera coverage of a three-day wedding.</p>
+<section class="band" id="services">
+<div class="wrap">
+<div class="head">
+<div>
+<h2>What we do</h2>
+<p class="lead">From one portrait session to full coverage of a three-day wedding.</p>
 </div>
-<div role="group" aria-label="Filter services" style="display: flex; gap: 6px; background: #eeeff1; padding: 5px; border-radius: 999px">
-<button type="button" class="tab" data-f="All" aria-pressed="true" style="border: 0; cursor: pointer; font: 600 15px Inter, system-ui, sans-serif; min-height: 44px; padding: 0 20px; border-radius: 999px">All</button>
-<button type="button" class="tab" data-f="Video" aria-pressed="false" style="border: 0; cursor: pointer; font: 600 15px Inter, system-ui, sans-serif; min-height: 44px; padding: 0 20px; border-radius: 999px">Video</button>
-<button type="button" class="tab" data-f="Photo" aria-pressed="false" style="border: 0; cursor: pointer; font: 600 15px Inter, system-ui, sans-serif; min-height: 44px; padding: 0 20px; border-radius: 999px">Photo</button>
-</div>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 18px" id="grid"></div>
-</div>
-</section>
-
-<!-- PACKAGES -->
-<section id="packages" style="background: #e5262b; color: #ffffff; padding: clamp(40px,5vw,88px) max(5vw,16px)">
-<div style="max-width: 1240px; margin: 0 auto">
-<h2 style="margin: 0 0 8px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 800; font-size: clamp(36px,4vw,52px); line-height: 1.05">Packages</h2>
-<p style="margin: 0 0 32px; max-width: 40em; color: #ffe3e3">Start with a package, then add drone, extra hours or albums as you need them.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px">
-<div style="background: #ffffff; color: #111214; border-radius: 14px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
-<h3 style="margin: 0; font-size: 22px">Photo Essentials</h3>
-<p style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 800; font-size: 40px; line-height: 1">[YOUR PRICE]</p>
-<ul style="margin: 0; padding-left: 20px; color: #2f3237"><li>1 photographer, up to 4 hours</li><li>150+ edited photos</li><li>Online gallery to share and download</li></ul>
-<a href="#contact" style="margin-top: auto; text-align: center; background: #111214; color: #ffffff; text-decoration: none; padding: 13px; border-radius: 999px; font-weight: 600">Choose Essentials</a>
-</div>
-<div style="background: #111214; color: #ffffff; border-radius: 14px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px"><h3 style="margin: 0; font-size: 22px">Photo + Film</h3><span style="font-size: 13px; font-weight: 600; background: #e5262b; padding: 4px 10px; border-radius: 999px; white-space: nowrap">Most booked</span></div>
-<p style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 800; font-size: 40px; line-height: 1">[YOUR PRICE]</p>
-<ul style="margin: 0; padding-left: 20px; color: #d9dadd"><li>Photographer and videographer, full day</li><li>400+ edited photos</li><li>4–6 minute highlight film and full-length edit</li><li>Drone shots where permitted</li></ul>
-<a href="#contact" style="margin-top: auto; text-align: center; background: #e5262b; color: #ffffff; text-decoration: none; padding: 13px; border-radius: 999px; font-weight: 600">Choose Photo + Film</a>
-</div>
-<div style="background: #ffffff; color: #111214; border-radius: 14px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
-<h3 style="margin: 0; font-size: 22px">Premium Multi-day</h3>
-<p style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 800; font-size: 40px; line-height: 1">[YOUR PRICE]</p>
-<ul style="margin: 0; padding-left: 20px; color: #2f3237"><li>2-camera crew across up to 3 days</li><li>Cinematic film, teaser and reels</li><li>Printed album and LED-screen live feed</li></ul>
-<a href="#contact" style="margin-top: auto; text-align: center; background: #111214; color: #ffffff; text-decoration: none; padding: 13px; border-radius: 999px; font-weight: 600">Choose Premium</a>
+<div class="tabs" role="group" aria-label="Filter services">
+<button type="button" class="tab" data-f="All" aria-pressed="true">All</button>
+<button type="button" class="tab" data-f="Video" aria-pressed="false">Video</button>
+<button type="button" class="tab" data-f="Photo" aria-pressed="false">Photo</button>
 </div>
 </div>
+<div class="grid" id="grid"></div>
 </div>
 </section>
 
-<!-- PROCESS -->
-<section id="process" style="background: #eeeff1; padding: clamp(40px,5vw,88px) max(5vw,16px)">
-<div style="max-width: 1240px; margin: 0 auto">
-<h2 style="margin: 0 0 28px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 800; font-size: clamp(36px,4vw,52px); line-height: 1.05">How we work</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 18px">
-<div style="border-top: 3px solid #111214; padding-top: 16px"><h3 style="margin: 0 0 6px; font-size: 19px">Plan</h3><p style="margin: 0; color: #4a4d53; font-size: 15px">A short call to learn your date, venue, people and the shots that matter most.</p></div>
-<div style="border-top: 3px solid #111214; padding-top: 16px"><h3 style="margin: 0 0 6px; font-size: 19px">Shoot</h3><p style="margin: 0; color: #4a4d53; font-size: 15px">Our crew arrives early, works quietly and captures every key moment.</p></div>
-<div style="border-top: 3px solid #111214; padding-top: 16px"><h3 style="margin: 0 0 6px; font-size: 19px">Edit</h3><p style="margin: 0; color: #4a4d53; font-size: 15px">Colour grading, music, retouching and sound, reviewed with you before final export.</p></div>
-<div style="border-top: 3px solid #e5262b; padding-top: 16px"><h3 style="margin: 0 0 6px; font-size: 19px">Deliver</h3><p style="margin: 0; color: #4a4d53; font-size: 15px">Online gallery, files in full resolution, and albums or USB drives if you want them.</p></div>
+<section class="band pk" id="packages">
+<div class="wrap">
+<h2>Packages</h2>
+<p class="lead">Start with a package, then add drone, extra hours or albums as you need them.</p>
+<div class="plans">
+<article class="plan">
+<h3>Photo Essentials</h3>
+<p class="price">Price on request</p>
+<ul><li>1 photographer, up to 4 hours</li><li>150+ edited photos</li><li>Online gallery to share and download</li></ul>
+<a class="btn btn-ghost" href="#contact" data-pick="Portrait or family">Ask for a quote</a>
+</article>
+<article class="plan hot">
+<span class="pill">Most booked</span>
+<h3>Photo + Film</h3>
+<p class="price">Price on request</p>
+<ul><li>Photographer and videographer, full day</li><li>400+ edited photos</li><li>Highlight film and full-length edit</li><li>Drone shots where permitted</li></ul>
+<a class="btn btn-main" href="#contact" data-pick="Wedding film + photos">Ask for a quote</a>
+</article>
+<article class="plan">
+<h3>Premium Multi-day</h3>
+<p class="price">Price on request</p>
+<ul><li>2-camera crew across up to 3 days</li><li>Cinematic film, pre-wedding teaser and reels</li><li>Printed album and LED-screen live feed</li></ul>
+<a class="btn btn-ghost" href="#contact" data-pick="Wedding film + photos">Ask for a quote</a>
+</article>
 </div>
 </div>
 </section>
 
-<!-- CONTACT -->
-<section id="contact" style="background: #111214; color: #ffffff; padding: clamp(40px,5vw,88px) max(5vw,16px)">
-<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px">
-<div style="flex: 1 1 340px">
-<h2 style="margin: 0 0 12px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 800; font-size: clamp(36px,4vw,52px); line-height: 1.05">Tell us about your day</h2>
-<p style="margin: 0 0 24px; color: #c4c6ca; max-width: 30em">Share your date and what you need. We will reply with availability and a quote.</p>
-<p style="margin: 0 0 6px"><strong>Owner:</strong> Moosa</p>
-<p style="margin: 0 0 6px"><strong>Phone / WhatsApp:</strong> <a href="https://wa.me/919700760610" target="_blank" rel="noopener" style="color: #ffffff; white-space: nowrap">+91 97007 60610</a></p>
-<p style="margin: 0"><strong>Studio:</strong> Kumarwadi Colony</p>
+<section class="band" id="process">
+<div class="wrap">
+<h2>How we work</h2>
+<div class="steps">
+<div class="step"><h3><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16v12H8l-4 4z"/></svg></i>Plan</h3><p>A quick chat about your date, venue, people and the moments that matter most.</p></div>
+<div class="step"><h3><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg></i>Shoot</h3><p>Our crew arrives early, works quietly and captures every key moment.</p></div>
+<div class="step"><h3><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.5 15.5M14.5 14.5L20 20M8.5 8.5L12 12"/></svg></i>Edit</h3><p>Colour, music, retouching and sound, reviewed with you before the final export.</p></div>
+<div class="step"><h3><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></i>Deliver</h3><p>Online gallery, full-resolution files, and albums or USB drives if you want them.</p></div>
 </div>
-<form id="quote" style="flex: 1.2 1 380px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; background: #1d1f23; padding: 24px; border-radius: 14px">
-<label for="f-name" style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; grid-column: 1 / -1">Your name<input id="f-name" type="text" style="font: 16px Inter, sans-serif; padding: 12px; border-radius: 8px; border: 1px solid #4a4d53; background: #111214; color: #ffffff"></label>
-<label for="f-date" style="display: flex; flex-direction: column; gap: 6px; font-size: 14px">Event date<input id="f-date" type="date" style="font: 16px Inter, sans-serif; padding: 12px; border-radius: 8px; border: 1px solid #4a4d53; background: #111214; color: #ffffff"></label>
-<label for="f-type" style="display: flex; flex-direction: column; gap: 6px; font-size: 14px">Service<select id="f-type" style="font: 16px Inter, sans-serif; padding: 12px; border-radius: 8px; border: 1px solid #4a4d53; background: #111214; color: #ffffff"><option>Wedding film + photos</option><option>Event coverage</option><option>Portrait or family</option><option>Brand or product</option><option>Drone / aerial</option><option>WhatsApp invitation video</option><option>Editing only</option></select></label>
-<label for="f-msg" style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; grid-column: 1 / -1">Details<textarea id="f-msg" rows="4" style="font: 16px Inter, sans-serif; padding: 12px; border-radius: 8px; border: 1px solid #4a4d53; background: #111214; color: #ffffff; resize: vertical"></textarea></label>
-<button type="submit" style="grid-column: 1 / -1; min-height: 48px; border: 0; border-radius: 999px; background: #e5262b; color: #ffffff; font: 600 16px Inter, sans-serif; cursor: pointer">Send on WhatsApp</button>
-<p style="grid-column: 1 / -1; margin: -4px 0 0; font-size: 14px; color: #c4c6ca">Opens WhatsApp with your details ready to send to Moosa.</p>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<div class="wrap">
+<div>
+<h2>Tell us about your day</h2>
+<p class="lead">Share your date and what you need. Moosa will reply with availability and a quote.</p>
+<ul class="facts">
+<li><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></i><span><small>Owner</small>Moosa</span></li>
+<li><i><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.2 1.2z"/></svg></i><span><small>Phone / WhatsApp</small><a href="https://wa.me/919700760610" target="_blank" rel="noopener">+91 97007 60610</a></span></li>
+<li><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></i><span><small>Studio</small>Kumarwadi Colony</span></li>
+</ul>
+</div>
+<form id="quote">
+<label class="full" for="f-name">Your name<input id="f-name" type="text" autocomplete="name"></label>
+<label for="f-date">Event date<input id="f-date" type="date"></label>
+<label for="f-type">Service<select id="f-type"><option>Wedding film + photos</option><option>Cinematography</option><option>Traditional video and photography</option><option>Pre-wedding teaser or reels</option><option>Event coverage</option><option>Portrait or family</option><option>Brand or product</option><option>Drone / aerial</option><option>WhatsApp invitation video</option><option>Editing only</option></select></label>
+<label class="full" for="f-msg">Details<textarea id="f-msg" rows="4" placeholder="Venue, number of days, anything special"></textarea></label>
+<button type="submit" class="btn btn-wa full">Send on WhatsApp</button>
+<p class="note full">Opens WhatsApp with your details ready to send to Moosa.</p>
 </form>
 </div>
 </section>
+</main>
 
-<footer style="background: #0a0b0c; color: #9a9da3; padding: 22px max(5vw,16px); font-size: 14px">
-<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px">
-<span>© 2026 MS Video World. Video and photography services.</span>
-<span>Weddings · Events · Portraits · Brand films · Aerial · WhatsApp invitations</span>
+<footer>
+<div class="wrap">
+<span>© 2026 MS Video World · Kumarwadi Colony</span>
+<span>Cinematography · Traditional video · Photography · Reels · WhatsApp invitations</span>
 </div>
 </footer>
+
+<a class="float" href="https://wa.me/919700760610" target="_blank" rel="noopener" aria-label="Chat with MS Video World on WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.2 1.2z"/></svg></a>
+
+<dialog id="samples" aria-labelledby="sm-title">
+<div class="dh">
+<div><h2 id="sm-title">WhatsApp invitation samples</h2><p>Tap a design to watch it. Quote the design number when you order.</p></div>
+<button type="button" class="x" id="sm-close" aria-label="Close">×</button>
 </div>
-<script>
-{
-const SERVICES=[
-      { kind: 'Video', title: 'Wedding films', desc: 'Cinematic highlight films and full ceremony edits with clean, synced audio.', incl: 'Highlight film, full edit, teaser reel' },
-      { kind: 'Video', title: 'Event coverage', desc: 'Birthdays, engagements, religious functions, conferences and stage shows.', incl: 'Single or multi-camera, same-week edit' },
-      { kind: 'Video', title: 'Corporate and promo videos', desc: 'Brand stories, product launches, testimonials and training videos.', incl: 'Script help, interviews, B-roll, captions' },
-      { kind: 'Video', title: 'Music videos and reels', desc: 'Short-form content for Instagram, YouTube and WhatsApp status.', incl: 'Vertical and wide formats, colour grade' },
-      { kind: 'Video', title: 'Drone and aerial', desc: 'Sweeping aerial shots of venues, properties and outdoor events.', incl: '4K aerial video and stills, where permitted' },
-      { kind: 'Video', title: 'Live streaming', desc: 'Stream your event so family and guests far away can watch live.', incl: 'YouTube or private link, LED screen feed' },
-      { kind: 'Video', title: 'WhatsApp video invitations', desc: 'Animated invitation videos for weddings, birthdays and functions, made to share on WhatsApp.', incl: 'Your photos, names, date and venue, music', samples: true },
-      { kind: 'Video', title: 'Editing and post-production', desc: 'Send us your footage and we cut, grade, mix and title it.', incl: 'Colour, sound, motion titles, subtitles' },
-      { kind: 'Photo', title: 'Wedding photography', desc: 'Candid and traditional coverage from getting ready to the reception.', incl: 'Edited gallery, album design' },
-      { kind: 'Photo', title: 'Pre-wedding shoots', desc: 'Relaxed, story-driven couple shoots at a location you love.', incl: 'Location scouting, outfit guidance' },
-      { kind: 'Photo', title: 'Portraits and family', desc: 'Family, maternity, newborn, kids and professional headshots.', incl: 'Studio or outdoor, retouched images' },
-      { kind: 'Photo', title: 'Product and commercial', desc: 'Clean product shots for catalogues, menus and online stores.', incl: 'White background and lifestyle sets' },
-      { kind: 'Photo', title: 'Albums and prints', desc: 'Premium printed albums, framed prints and photo books.', incl: 'Layout design, archival printing' }
-    ];
-const VID=`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"></rect><path d="M16 10l6-3v10l-6-3z"></path></svg>`;const PHO=`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>`;
-const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-const grid=document.getElementById('grid');const tabs=[...document.querySelectorAll('.tab')];
-const render=f=>{grid.innerHTML=SERVICES.filter(s=>f==='All'||s.kind===f).map(s=>`<article style="border: 1px solid #dfe1e4; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 10px; background: #ffffff">
-<div style="display: flex; justify-content: space-between; align-items: center">
-<span style="width: 46px; height: 46px; border-radius: 12px; background: #111214; color: #ffffff; display: flex; align-items: center; justify-content: center">
-${s.kind==="Video"?VID:PHO}
-</span>
-<span style="font-size: 13px; font-weight: 600; color: #4a4d53; background: #eeeff1; padding: 4px 10px; border-radius: 999px">${esc(s.kind)}</span>
-</div>
-<h3 style="margin: 6px 0 0; font-size: 19px; line-height: 1.25">${esc(s.title)}</h3>
-<p style="margin: 0; color: #4a4d53; font-size: 15px">${esc(s.desc)}</p>
-<p style="margin: auto 0 0; padding-top: 10px; border-top: 1px solid #eeeff1; font-size: 14px; color: #111214">${esc(s.incl)}</p>
-${s.samples?`<button type="button" class="see-samples" style="margin-top: 4px; min-height: 44px; border: 0; border-radius: 999px; background: #1a7f45; color: #ffffff; font: 600 15px Inter, system-ui, sans-serif; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>See sample invitations</button>`:''}
-</article>`).join('');
-tabs.forEach(b=>{const on=b.dataset.f===f;b.setAttribute('aria-pressed',on);b.style.background=on?'#111214':'transparent';b.style.color=on?'#fff':'#111214';});};
-tabs.forEach(b=>b.addEventListener('click',()=>render(b.dataset.f)));
-grid.addEventListener('click',e=>{if(e.target.closest('.see-samples'))window.openSamples&&window.openSamples();});
-render('All');
-}
-</script>
-<dialog id="samples" aria-labelledby="sm-title" style="border: 0; border-radius: 16px; padding: 0; width: min(960px, calc(100vw - 24px)); max-height: calc(100vh - 24px); background: #ffffff; color: #111214">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px; border-bottom: 1px solid #eeeff1; position: sticky; top: 0; background: #ffffff; z-index: 1">
-<div><h2 id="sm-title" style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 800; font-size: 32px; line-height: 1.05">Sample WhatsApp invitations</h2>
-<p style="margin: 2px 0 0; color: #4a4d53; font-size: 15px">Tap a design to watch it. Quote the design number when you order.</p></div>
-<button type="button" id="sm-close" aria-label="Close" style="flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #dfe1e4; background: #ffffff; color: #111214; cursor: pointer; font-size: 22px; line-height: 1">×</button>
-</div>
-<div id="sm-list" style="padding: 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 16px"></div>
-<section aria-labelledby="qi-title" style="padding: 0 20px 20px">
-<h3 id="qi-title" style="margin: 0 0 12px; font-size: 18px">Quick Invitations designs</h3>
-<script src="https://quickinvitations.vercel.app/embed.js" data-wa="919700760610" data-name="MS Video World" data-stories="0" data-accent="1a7f45"></script>
+<div id="sm-list"></div>
+<section class="qi" aria-labelledby="qi-title">
+<h3 id="qi-title">Quick Invitations designs</h3>
+<script src="https://quickinvitations.vercel.app/embed.js" data-wa="919700760610" data-name="MS Video World" data-stories="0" data-accent="d61f74"></script>
 </section>
 </dialog>
+
 <script>
 {
-const SAMPLES=[{"g": "Made by MS Video World", "t": "Asna weds Badr", "d": "Rukhsati and Valima invitation with a floral arch and Allah calligraphy", "img": "samples/asna-badr.jpg", "vid": "samples/asna-badr.mp4", "code": "MS001"}, {"g": "Made by MS Video World", "t": "Azam Shareef wedding", "d": "Blue roses, gold rings and a couple monogram for a family invitation", "img": "samples/azam-shareef.jpg", "vid": "samples/azam-shareef.mp4", "code": "MS002"}];
-const dlg=document.getElementById('samples'),list=document.getElementById('sm-list');
+const IC={
+Video:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="M16 10l6-3v10l-6-3z"/></svg>',
+Photo:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+Wa:'<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.2 1.2z"/></svg>'};
+const SERVICES=[
+{kind:'Video',title:'Cinematic wedding films',desc:'Cinematography for Nikah, Mehndi, Valima and receptions, with clean, synced audio.',incl:'Highlight film, full edit, teaser'},
+{kind:'Video',title:'Traditional video',desc:'Complete, unhurried coverage of every ritual and guest, the way families love to rewatch it.',incl:'Full-length video, DVD or USB copy'},
+{kind:'Video',title:'WhatsApp video invitations',desc:'Animated invitation videos for weddings, birthdays and functions, made to share on WhatsApp.',incl:'Your photos, names, date and venue, music',samples:true},
+{kind:'Video',title:'Pre-wedding teasers',desc:'Short cinematic teasers of the couple to share before the big day.',incl:'Location shoot, music, vertical and wide cuts'},
+{kind:'Video',title:'Reels and music videos',desc:'Short-form content for Instagram, YouTube and WhatsApp status.',incl:'Vertical and wide formats, colour grade'},
+{kind:'Video',title:'Event coverage',desc:'Birthdays, engagements, religious functions, conferences and stage shows.',incl:'Single or multi-camera, same-week edit'},
+{kind:'Video',title:'Drone and aerial',desc:'Sweeping aerial shots of venues, properties and outdoor events.',incl:'4K aerial video and stills, where permitted'},
+{kind:'Video',title:'Live streaming',desc:'Stream your event so family and guests far away can watch live.',incl:'YouTube or private link, LED screen feed'},
+{kind:'Video',title:'Corporate and promo videos',desc:'Brand stories, product launches, testimonials and training videos.',incl:'Script help, interviews, captions'},
+{kind:'Video',title:'Editing and post-production',desc:'Send us your footage and we cut, grade, mix and title it.',incl:'Colour, sound, motion titles, subtitles'},
+{kind:'Photo',title:'Traditional and candid photography',desc:'Posed family groups and natural candid moments, from getting ready to the reception.',incl:'Edited gallery, album design'},
+{kind:'Photo',title:'Pre-wedding shoots',desc:'Relaxed, story-driven couple shoots at a location you love.',incl:'Location scouting, outfit guidance'},
+{kind:'Photo',title:'Portraits and family',desc:'Family, maternity, newborn, kids and professional headshots.',incl:'Studio or outdoor, retouched images'},
+{kind:'Photo',title:'Product and commercial',desc:'Clean product shots for catalogues, menus and online stores.',incl:'White background and lifestyle sets'},
+{kind:'Photo',title:'Albums and prints',desc:'Premium printed albums, framed prints and photo books.',incl:'Layout design, archival printing'}];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-const poster=(x,i)=>`<button type="button" class="sm-play" data-i="${i}" aria-label="Play ${esc(x.code)} ${esc(x.t)}" style="position: absolute; inset: 0; border: 0; padding: 0; margin: 0; background: transparent; cursor: pointer">
-<img src="${esc(x.img)}" alt="" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block">
-<span style="position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(17,18,20,.72); display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span></button>`;
-list.innerHTML=SAMPLES.map((x,i)=>(i===0||SAMPLES[i-1].g!==x.g?`<h3 style="grid-column: 1 / -1; margin: ${i?'12px':'0'} 0 0; font-size: 18px">${esc(x.g)}</h3>`:'')+`<div style="border: 1px solid #dfe1e4; border-radius: 12px; overflow: hidden; background: #ffffff; display: flex; flex-direction: column">
-<div class="sm-media" data-i="${i}" style="position: relative; aspect-ratio: 9 / 16; background: #111214">${poster(x,i)}
-<span style="position: absolute; left: 8px; top: 8px; z-index: 1; pointer-events: none; background: #111214; color: #ffffff; font-size: 13px; font-weight: 600; padding: 3px 9px; border-radius: 999px">${esc(x.code)}</span></div>
-<div style="padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; flex: 1"><div><strong style="display: block; font-size: 16px">${esc(x.t)}</strong><span style="font-size: 14px; color: #4a4d53">${esc(x.d)}</span></div>
-<a href="#contact" class="sm-order" data-i="${i}" style="margin-top: auto; text-align: center; background: #1a7f45; color: #ffffff; text-decoration: none; padding: 10px; border-radius: 999px; font-weight: 600; font-size: 15px">Order ${esc(x.code)}</a></div></div>`).join('');
-const stopAll=()=>{list.querySelectorAll('.sm-media video').forEach(v=>{v.pause();const box=v.parentElement;const i=+box.dataset.i;v.remove();box.insertAdjacentHTML('afterbegin',poster(SAMPLES[i],i));});};
-list.addEventListener('click',e=>{
-const pl=e.target.closest('.sm-play');
-if(pl){const i=+pl.dataset.i,box=pl.parentElement;stopAll();box.querySelector('.sm-play').remove();
-const v=document.createElement('video');v.src=SAMPLES[i].vid;v.poster=SAMPLES[i].img;v.controls=true;v.playsInline=true;v.setAttribute('playsinline','');
-v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#111214';box.prepend(v);v.play().catch(()=>{});return;}
-const o=e.target.closest('.sm-order');
-if(o){const x=SAMPLES[+o.dataset.i];stopAll();dlg.close();const sel=document.getElementById('f-type');if(sel)sel.value='WhatsApp invitation video';
-const m=document.getElementById('f-msg');if(m&&!m.value.includes(x.code))m.value=('Design '+x.code+'. '+m.value).trim();}
-});
-document.getElementById('sm-close').addEventListener('click',()=>dlg.close());
-dlg.addEventListener('close',()=>{stopAll();const f=dlg.querySelector('iframe');if(f&&f.contentWindow)f.contentWindow.postMessage({type:'qi-library-stop'},'https://quickinvitations.vercel.app');});
-dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
-window.openSamples=()=>dlg.showModal();
-}
-</script>
-<script>
-{
-const f=document.getElementById('quote');
-f.addEventListener('submit',e=>{e.preventDefault();
+const grid=document.getElementById('grid'),tabs=[...document.querySelectorAll('.tab')];
+const render=f=>{grid.innerHTML=SERVICES.filter(s=>f==='All'||s.kind===f).map(s=>`<article class="svc${s.samples?' wa':''}">
+<div style="display:flex;justify-content:space-between;align-items:center"><span class="ic">${s.samples?IC.Wa:IC[s.kind]}</span><span class="kind">${esc(s.kind)}</span></div>
+<h3>${esc(s.title)}</h3><p>${esc(s.desc)}</p><p class="incl">${esc(s.incl)}</p>
+${s.samples?'<button type="button" class="btn btn-wa" data-open-samples>See invitation samples</button>':''}</article>`).join('');
+tabs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===f)));};
+tabs.forEach(b=>b.addEventListener('click',()=>render(b.dataset.f)));
+render('All');
+document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('f-type').value=a.dataset.pick;}));
+
+/* quote form -> WhatsApp */
+document.getElementById('quote').addEventListener('submit',e=>{e.preventDefault();
 const v=id=>(document.getElementById(id)?.value||'').trim();
 const lines=['Hi Moosa, I would like a quote from MS Video World.'];
 if(v('f-name'))lines.push('Name: '+v('f-name'));
@@ -276,6 +325,30 @@ if(v('f-type'))lines.push('Service: '+v('f-type'));
 if(v('f-msg'))lines.push('Details: '+v('f-msg'));
 const url='https://wa.me/919700760610?text='+encodeURIComponent(lines.join('\n'));
 const w=window.open(url,'_blank');if(w){try{w.opener=null}catch(_){}}else{location.href=url;}});
+
+/* samples dialog */
+const SAMPLES=[{"g": "Made by MS Video World", "t": "Asna weds Badr", "d": "Rukhsati and Valima invitation with a floral arch and Allah calligraphy", "img": "samples/asna-badr.jpg", "vid": "samples/asna-badr.mp4", "code": "MS001"}, {"g": "Made by MS Video World", "t": "Azam Shareef wedding", "d": "Blue roses, gold rings and a couple monogram for a family invitation", "img": "samples/azam-shareef.jpg", "vid": "samples/azam-shareef.mp4", "code": "MS002"}];
+const dlg=document.getElementById('samples'),list=document.getElementById('sm-list');
+const poster=(x,i)=>`<button type="button" class="sm-play" data-i="${i}" aria-label="Play ${esc(x.code)} ${esc(x.t)}" style="position:absolute;inset:0;border:0;padding:0;margin:0;background:transparent;cursor:pointer"><img src="${esc(x.img)}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(22,18,26,.7);display:grid;place-items:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button>`;
+list.innerHTML=SAMPLES.map((x,i)=>(i===0||SAMPLES[i-1].g!==x.g?`<h3>${esc(x.g)}</h3>`:'')+`<div style="border:1.5px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;display:flex;flex-direction:column">
+<div class="sm-media" data-i="${i}" style="position:relative;aspect-ratio:9/16;background:var(--ink)">${poster(x,i)}<span style="position:absolute;left:10px;top:10px;z-index:1;pointer-events:none;background:var(--accent);color:#fff;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px">${esc(x.code)}</span></div>
+<div style="padding:12px 14px;display:flex;flex-direction:column;gap:10px;flex:1"><div><strong style="display:block;font-size:16px">${esc(x.t)}</strong><span style="font-size:14px;color:var(--muted)">${esc(x.d)}</span></div>
+<a href="#contact" class="sm-order btn btn-main" data-i="${i}" style="margin-top:auto;min-height:44px;font-size:15px">Order ${esc(x.code)}</a></div></div>`).join('');
+const stopAll=()=>{list.querySelectorAll('.sm-media video').forEach(v=>{v.pause();const box=v.parentElement,i=+box.dataset.i;v.remove();box.insertAdjacentHTML('afterbegin',poster(SAMPLES[i],i));});
+const f=dlg.querySelector('iframe');if(f&&f.contentWindow)f.contentWindow.postMessage({type:'qi-library-stop'},'https://quickinvitations.vercel.app');};
+list.addEventListener('click',e=>{
+const pl=e.target.closest('.sm-play');
+if(pl){const i=+pl.dataset.i,box=pl.parentElement;stopAll();box.querySelector('.sm-play').remove();
+const v=document.createElement('video');v.src=SAMPLES[i].vid;v.poster=SAMPLES[i].img;v.controls=true;v.playsInline=true;v.setAttribute('playsinline','');
+v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#16121a';box.prepend(v);v.play().catch(()=>{});return;}
+const o=e.target.closest('.sm-order');
+if(o){const x=SAMPLES[+o.dataset.i];dlg.close();document.getElementById('f-type').value='WhatsApp invitation video';
+const m=document.getElementById('f-msg');if(!m.value.includes(x.code))m.value=('Design '+x.code+'. '+m.value).trim();}
+});
+document.getElementById('sm-close').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('close',stopAll);
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+document.addEventListener('click',e=>{if(e.target.closest('[data-open-samples]'))dlg.showModal();});
 }
 </script>
 </body>
