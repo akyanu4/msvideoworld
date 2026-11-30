@@ -163,16 +163,17 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <div style="flex: 1 1 340px">
 <h2 style="margin: 0 0 12px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 800; font-size: clamp(36px,4vw,52px); line-height: 1.05">Tell us about your day</h2>
 <p style="margin: 0 0 24px; color: #c4c6ca; max-width: 30em">Share your date and what you need. We will reply with availability and a quote.</p>
-<p style="margin: 0 0 6px"><strong>Phone / WhatsApp:</strong> [YOUR PHONE]</p>
-<p style="margin: 0 0 6px"><strong>Email:</strong> [YOUR EMAIL]</p>
-<p style="margin: 0"><strong>Studio:</strong> [YOUR ADDRESS]</p>
+<p style="margin: 0 0 6px"><strong>Owner:</strong> Moosa</p>
+<p style="margin: 0 0 6px"><strong>Phone / WhatsApp:</strong> <a href="https://wa.me/919700760610" target="_blank" rel="noopener" style="color: #ffffff; white-space: nowrap">+91 97007 60610</a></p>
+<p style="margin: 0"><strong>Studio:</strong> Kumarwadi Colony</p>
 </div>
-<form style="flex: 1.2 1 380px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; background: #1d1f23; padding: 24px; border-radius: 14px">
+<form id="quote" style="flex: 1.2 1 380px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; background: #1d1f23; padding: 24px; border-radius: 14px">
 <label for="f-name" style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; grid-column: 1 / -1">Your name<input id="f-name" type="text" style="font: 16px Inter, sans-serif; padding: 12px; border-radius: 8px; border: 1px solid #4a4d53; background: #111214; color: #ffffff"></label>
 <label for="f-date" style="display: flex; flex-direction: column; gap: 6px; font-size: 14px">Event date<input id="f-date" type="date" style="font: 16px Inter, sans-serif; padding: 12px; border-radius: 8px; border: 1px solid #4a4d53; background: #111214; color: #ffffff"></label>
 <label for="f-type" style="display: flex; flex-direction: column; gap: 6px; font-size: 14px">Service<select id="f-type" style="font: 16px Inter, sans-serif; padding: 12px; border-radius: 8px; border: 1px solid #4a4d53; background: #111214; color: #ffffff"><option>Wedding film + photos</option><option>Event coverage</option><option>Portrait or family</option><option>Brand or product</option><option>Drone / aerial</option><option>WhatsApp invitation video</option><option>Editing only</option></select></label>
 <label for="f-msg" style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; grid-column: 1 / -1">Details<textarea id="f-msg" rows="4" style="font: 16px Inter, sans-serif; padding: 12px; border-radius: 8px; border: 1px solid #4a4d53; background: #111214; color: #ffffff; resize: vertical"></textarea></label>
-<button type="button" style="grid-column: 1 / -1; min-height: 48px; border: 0; border-radius: 999px; background: #e5262b; color: #ffffff; font: 600 16px Inter, sans-serif; cursor: pointer">Request a quote</button>
+<button type="submit" style="grid-column: 1 / -1; min-height: 48px; border: 0; border-radius: 999px; background: #e5262b; color: #ffffff; font: 600 16px Inter, sans-serif; cursor: pointer">Send on WhatsApp</button>
+<p style="grid-column: 1 / -1; margin: -4px 0 0; font-size: 14px; color: #c4c6ca">Opens WhatsApp with your details ready to send to Moosa.</p>
 </form>
 </div>
 </section>
@@ -231,7 +232,7 @@ render('All');
 <div id="sm-list" style="padding: 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 16px"></div>
 <section aria-labelledby="qi-title" style="padding: 0 20px 20px">
 <h3 id="qi-title" style="margin: 0 0 12px; font-size: 18px">Quick Invitations designs</h3>
-<script src="https://quickinvitations.vercel.app/embed.js" data-name="MS Video World" data-stories="0" data-accent="1a7f45"></script>
+<script src="https://quickinvitations.vercel.app/embed.js" data-wa="919700760610" data-name="MS Video World" data-stories="0" data-accent="1a7f45"></script>
 </section>
 </dialog>
 <script>
@@ -261,6 +262,20 @@ document.getElementById('sm-close').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('close',()=>{stopAll();const f=dlg.querySelector('iframe');if(f&&f.contentWindow)f.contentWindow.postMessage({type:'qi-library-stop'},'https://quickinvitations.vercel.app');});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
 window.openSamples=()=>dlg.showModal();
+}
+</script>
+<script>
+{
+const f=document.getElementById('quote');
+f.addEventListener('submit',e=>{e.preventDefault();
+const v=id=>(document.getElementById(id)?.value||'').trim();
+const lines=['Hi Moosa, I would like a quote from MS Video World.'];
+if(v('f-name'))lines.push('Name: '+v('f-name'));
+if(v('f-date'))lines.push('Event date: '+v('f-date'));
+if(v('f-type'))lines.push('Service: '+v('f-type'));
+if(v('f-msg'))lines.push('Details: '+v('f-msg'));
+const url='https://wa.me/919700760610?text='+encodeURIComponent(lines.join('\n'));
+const w=window.open(url,'_blank');if(w){try{w.opener=null}catch(_){}}else{location.href=url;}});
 }
 </script>
 </body>
