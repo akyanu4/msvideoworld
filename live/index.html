@@ -41,6 +41,7 @@ input:focus{outline:none;border-color:var(--accent)}
 .player .yt iframe{width:100%;height:100%}
 .player .hidden{visibility:hidden}
 .waitnote{position:absolute;left:10px;top:10px;max-width:calc(100% - 20px);z-index:3;background:rgba(10,10,12,.72);color:#fff;border-radius:12px;padding:6px 8px 6px 12px;font-size:13px;line-height:1.4;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.soundpill{position:absolute;left:50%;bottom:56px;transform:translateX(-50%);z-index:4;border:0;border-radius:999px;background:#fff;color:#16121a;font:800 15px inherit;padding:10px 18px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.35)}
 .waitnote{gap:8px}.waitnote span{flex:1 1 160px}.waitnote button{border:0;border-radius:999px;background:#fff;color:#16121a;font:700 13px inherit;padding:6px 12px;cursor:pointer;min-height:32px}
 .card{position:absolute;inset:0;border:0;padding:0;margin:0;cursor:pointer;color:#fff;font:inherit;text-align:center;background:radial-gradient(90% 90% at 50% 20%,#7a1f4f,#2a0f22 60%,#16121a);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;overflow:hidden}
 .card::before,.card::after{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;border:1px solid rgba(255,214,235,.18)}
@@ -109,40 +110,57 @@ function box(cls) { const b = document.createElement('div'); b.className = 'yt' 
 /* Try the stream; if it is not playing within a few seconds, play the promo and keep checking. */
 function playLive(id) {
   $('player').replaceChildren();
+  let live = false, promo = null, timer = null, checker = null, note = null;
+  const soundPill = p => {
+    setTimeout(() => { $('player').querySelectorAll('.soundpill').forEach(x => x.remove());
+      try { if (!p.isMuted()) return; } catch (_) { return; }
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'soundpill'; b.textContent = 'Tap for sound';
+      b.onclick = () => { try { p.unMute(); p.setVolume(100); p.playVideo(); } catch (_) {} b.remove(); };
+      $('player').appendChild(b); }, 800);
+  };
+  const withSound = p => { try { p.unMute(); p.setVolume(100); p.playVideo(); } catch (_) {} soundPill(p); };
+  const goLive = p => {
+    live = true; clearInterval(timer);
+    if (promo) { try { promo.destroy(); } catch (_) {} promo = null; }
+    $('player').querySelectorAll('.waitnote,.promo,.soundpill').forEach(x => x.remove());
+    $('player').querySelectorAll('.yt').forEach(b => { if (!b.contains(p.getIframe())) b.remove(); });
+    p.getIframe().parentElement.classList.remove('hidden');
+    withSound(p);
+  };
+  /* 1. try the stream with sound (allowed after the guest's tap in most browsers) */
   const [lb, li] = box();
-  let live = false, promo = null, timer = null, checker = null;
-  const goLive = p => { live = true; clearInterval(timer); if (promo) { try { promo.destroy(); } catch (_) {} promo = null; }
-    $('player').querySelectorAll('.waitnote,.promo').forEach(x => x.remove());
-    if (p !== lp) { try { lp.destroy(); } catch (_) {} lb.remove(); }
-    try { p.unMute(); p.setVolume(100); p.playVideo(); } catch (_) {}
-    const box_ = p.getIframe && p.getIframe().parentElement; if (box_) box_.classList.remove('hidden'); };
-  const lp = new YT.Player(li, { videoId: id, playerVars: Object.assign({}, YTVARS, { mute: 1 }), events: {
-    onReady: e => { e.target.mute(); e.target.playVideo(); },
+  const lp = new YT.Player(li, { videoId: id, playerVars: YTVARS, events: {
+    onReady: e => e.target.playVideo(),
     onStateChange: e => { if (!live && e.data === YT.PlayerState.PLAYING) goLive(lp); },
     onError: () => { if (!live) startPromo(); } } });
+  /* 2. not playing after a few seconds: play the promo, with sound if the browser allows */
   const startPromo = () => {
     if (promo || live) return;
     try { lp.stopVideo(); } catch (_) {}
     lb.classList.add('hidden');
-    const [pb, pi] = box('promo');
-    promo = new YT.Player(pi, { videoId: PROMO, playerVars: Object.assign({}, YTVARS, { loop: 1, playlist: PROMO, mute: 1 }), events: { onReady: e => { e.target.mute(); e.target.playVideo(); } } });
-    const note = document.createElement('div'); note.className = 'waitnote';
+    const [, pi] = box('promo');
+    let playing = false;
+    promo = new YT.Player(pi, { videoId: PROMO, playerVars: Object.assign({}, YTVARS, { loop: 1, playlist: PROMO }), events: {
+      onReady: e => { e.target.unMute(); e.target.setVolume(100); e.target.playVideo();
+        setTimeout(() => { if (!playing && promo === e.target) { e.target.mute(); e.target.playVideo(); soundPill(e.target); } }, 2500); },
+      onStateChange: e => { if (e.data === YT.PlayerState.PLAYING) { playing = true; soundPill(e.target); } } } });
+    note = document.createElement('div'); note.className = 'waitnote';
     const msg = document.createElement('span'); msg.textContent = 'Live stream starts soon. Showing our film meanwhile.';
     const again = document.createElement('button'); again.type = 'button'; again.textContent = 'Check now'; again.onclick = check;
-    const snd = document.createElement('button'); snd.type = 'button'; snd.textContent = 'Sound on'; snd.onclick = () => { try { promo.unMute(); promo.setVolume(100); promo.playVideo(); } catch (_) {} snd.remove(); };
-    note.append(msg, snd, again);
-    setTimeout(() => msg.remove(), 6000); $('player').appendChild(note);
+    note.append(msg, again); $('player').appendChild(note);
+    setTimeout(() => msg.remove(), 6000);
     timer = setInterval(check, 45000);
+    check();
   };
-  /* a muted, hidden player tries the stream; if it plays, we switch to it */
+  /* 3. a muted, hidden player keeps trying the stream; when it plays, switch to it with sound */
   function check() {
     if (live) return;
-    if (checker) { try { checker.destroy(); } catch (_) {} checker.box.remove(); checker = null; }
+    if (checker) { try { checker.destroy(); } catch (_) {} if (checker.box) checker.box.remove(); checker = null; }
     const [cb, ci] = box('hidden');
-    checker = new YT.Player(ci, { videoId: id, playerVars: Object.assign({}, YTVARS, { mute: 1 }), events: {
+    const c = new YT.Player(ci, { videoId: id, playerVars: Object.assign({}, YTVARS, { mute: 1 }), events: {
       onReady: e => { e.target.mute(); e.target.playVideo(); },
-      onStateChange: e => { if (!live && e.data === YT.PlayerState.PLAYING) { const c = checker; checker = null; c.box = cb; goLive(c); } } } });
-    checker.box = cb;
+      onStateChange: e => { if (!live && e.data === YT.PlayerState.PLAYING) { checker = null; goLive(c); } } } });
+    c.box = cb; checker = c;
   }
   setTimeout(() => { if (!live) startPromo(); }, 9000);
 }
