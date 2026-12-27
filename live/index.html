@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Private live stream | MS Video World</title>
+<meta property="og:title" content="Private live stream · MS Video World">
+<meta property="og:description" content="You're invited to watch live. Enter the passcode you were sent to open the stream.">
+<meta property="og:image" content="https://msvideoworld.vercel.app/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16121a;--muted:#cfc6d3;--accent:#d61f74;--accent-d:#ad145b}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%;background:var(--ink);color:#fff;font:16px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+body{background:radial-gradient(80% 60% at 50% 0%,#3a1030,var(--ink) 70%) fixed}
+.wrap{max-width:1000px;margin:0 auto;padding:24px max(4vw,16px) 48px}
+header{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+header i{width:32px;height:32px;border-radius:10px;background:var(--accent);display:grid;place-items:center;transform:rotate(-8deg)}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.05;letter-spacing:-.02em;margin:36px 0 10px;text-wrap:balance}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.onair{display:inline-flex;align-items:center;gap:8px;background:#ff3b30;font-weight:800;font-size:14px;padding:5px 12px;border-radius:999px}
+.onair b{width:9px;height:9px;border-radius:50%;background:#fff}
+.chip{background:rgba(255,255,255,.12);border-radius:999px;padding:5px 12px;font-weight:600;font-size:14px}
+p{color:var(--muted)}
+form{margin-top:24px;background:#fff;color:var(--ink);border-radius:24px;padding:24px;max-width:440px;display:flex;flex-direction:column;gap:12px}
+label{font-weight:700}
+input{font:700 24px "Plus Jakarta Sans",sans-serif;letter-spacing:.3em;text-align:center;padding:12px;border-radius:14px;border:2px solid #ece6ee;width:100%}
+input:focus{outline:none;border-color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;border:0;background:var(--accent);color:#fff;font:700 16px "Plus Jakarta Sans",sans-serif;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--accent-d);color:#fff}
+.btn:disabled{opacity:.6;cursor:wait}
+.err{color:#c0153d;font-weight:600;font-size:15px;margin:0;min-height:1.5em}
+.player{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#000;margin-top:24px;box-shadow:0 30px 60px -30px #000}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player:fullscreen{border-radius:0}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.ghost{background:rgba(255,255,255,.12)}
+.ghost:hover{background:rgba(255,255,255,.22)}
+small{display:block;color:#a99fae;margin-top:8px;font-size:13px}
+.bad{margin-top:28px;background:rgba(255,255,255,.08);border-radius:20px;padding:20px}
+footer{margin-top:40px;color:#a99fae;font-size:14px}
+footer a{color:#fff}
+:focus-visible{outline:3px solid #ff8cc0;outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><i><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i>MS Video World</header>
+<h1 id="title">You're invited to watch live</h1>
+<div class="meta" id="meta"><span class="onair"><b></b>Private live stream</span></div>
+
+<div id="locked">
+<p>This stream is only for invited family and friends. Enter the passcode you were sent on WhatsApp.</p>
+<form id="unlock" autocomplete="off">
+<label for="code">Passcode</label>
+<input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required>
+<button class="btn" type="submit" id="go">Watch the stream</button>
+<p class="err" id="err" role="alert"></p>
+</form>
+</div>
+
+<div id="open" hidden>
+<div class="player" id="player"></div>
+<div class="bar">
+<button type="button" class="btn ghost" id="full"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen</button>
+<a class="btn ghost" id="cast" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><path d="M2 12a8 8 0 0 1 8 8M2 16a4 4 0 0 1 4 4"/></svg>Cast to TV</a>
+</div>
+<small>Cast to TV opens the stream in the YouTube app. Tap the cast icon there to send it to your TV or Chromecast. If the player says it is waiting, the stream has not started yet.</small>
+</div>
+
+<div class="bad" id="bad" hidden><p style="margin:0">This link looks incomplete. Please open the full link exactly as it was sent to you on WhatsApp.</p></div>
+
+<footer>Streamed by MS Video World · <a href="https://wa.me/919700760610" target="_blank" rel="noopener">WhatsApp +91 97007 60610</a></footer>
+</div>
+<script src="/live/lock.js"></script>
+<script>
+{
+window.addEventListener('hashchange', () => location.reload());
+const token = location.hash.slice(1);
+const KEY = 'msvw-live-' + token.slice(0, 40);
+const $ = id => document.getElementById(id);
+if (!/^[\w-]{40,}$/.test(token)) { $('locked').hidden = true; $('bad').hidden = false; }
+
+function show(d) {
+  const u = MSVW.urls(d.s); if (!u) return;
+  const names = [d.g, d.b].filter(Boolean).join(' weds ');
+  $('title').textContent = names || d.t || 'Live stream';
+  document.title = ($('title').textContent) + ' | MS Video World';
+  const meta = $('meta');
+  [d.e, d.w].filter(Boolean).forEach(x => { const c = document.createElement('span'); c.className = 'chip'; c.textContent = x; meta.appendChild(c); });
+  const f = document.createElement('iframe');
+  f.src = u.embed; f.title = $('title').textContent + ', live stream';
+  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
+  $('player').replaceChildren(f);
+  $('cast').href = u.watch;
+  $('full').onclick = () => { const el = $('player'), r = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (r) Promise.resolve(r.call(el)).catch(() => { location.href = u.watch; }); else location.href = u.watch; };
+  $('locked').hidden = true; $('open').hidden = false;
+}
+$('unlock').addEventListener('submit', async e => {
+  e.preventDefault(); $('err').textContent = ''; $('go').disabled = true; $('go').textContent = 'Checking…';
+  const code = $('code').value.replace(/\s/g, '');
+  try { const d = await MSVW.open(token, code); try { localStorage.setItem(KEY, code); } catch (_) {} show(d); }
+  catch (_) { $('err').textContent = 'That passcode is not right. Please check the message you were sent.'; }
+  $('go').disabled = false; $('go').textContent = 'Watch the stream';
+});
+let saved = ''; try { saved = localStorage.getItem(KEY) || ''; } catch (_) {}
+if (saved && token) MSVW.open(token, saved).then(show).catch(() => { try { localStorage.removeItem(KEY); } catch (_) {} });
+}
+</script>
+</body>
+</html>
