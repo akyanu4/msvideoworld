@@ -136,8 +136,8 @@ function playLive(id) {
   /* 2. not playing after a few seconds: play the promo, with sound if the browser allows */
   const startPromo = () => {
     if (promo || live) return;
-    try { lp.stopVideo(); } catch (_) {}
-    lb.classList.add('hidden');
+    try { lp.stopVideo(); lp.destroy(); } catch (_) {}
+    lb.remove();
     const [, pi] = box('promo');
     let playing = false;
     promo = new YT.Player(pi, { videoId: PROMO, playerVars: Object.assign({}, YTVARS, { loop: 1, playlist: PROMO }), events: {
@@ -154,7 +154,7 @@ function playLive(id) {
   };
   /* 3. a muted, hidden player keeps trying the stream; when it plays, switch to it with sound */
   function check() {
-    if (live) return;
+    if (live || document.hidden) return;
     if (checker) { try { checker.destroy(); } catch (_) {} if (checker.box) checker.box.remove(); checker = null; }
     const [cb, ci] = box('hidden');
     const c = new YT.Player(ci, { videoId: id, playerVars: Object.assign({}, YTVARS, { mute: 1 }), events: {
@@ -163,6 +163,14 @@ function playLive(id) {
     c.box = cb; checker = c;
   }
   setTimeout(() => { if (!live) startPromo(); }, 9000);
+  /* the advert never plays unseen: pause it when the page is hidden, resume and re-check when it is back */
+  document.addEventListener('visibilitychange', () => {
+    if (live || !promo) return;
+    if (document.hidden) { try { promo.pauseVideo(); } catch (_) {}
+      if (checker) { try { checker.destroy(); } catch (_) {} if (checker.box) checker.box.remove(); checker = null; } }
+    else { try { promo.playVideo(); } catch (_) {} check(); }
+  });
+  window.addEventListener('pagehide', () => { try { if (promo) promo.stopVideo(); } catch (_) {} });
 }
 
 let shown = false;
