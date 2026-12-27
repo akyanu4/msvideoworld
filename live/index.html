@@ -130,7 +130,8 @@ function playLive(id) {
     const msg = document.createElement('span'); msg.textContent = 'Live stream starts soon. Showing our film meanwhile.';
     const again = document.createElement('button'); again.type = 'button'; again.textContent = 'Check now'; again.onclick = check;
     const snd = document.createElement('button'); snd.type = 'button'; snd.textContent = 'Sound on'; snd.onclick = () => { try { promo.unMute(); promo.setVolume(100); promo.playVideo(); } catch (_) {} snd.remove(); };
-    note.append(msg, snd, again); $('player').appendChild(note);
+    note.append(msg, snd, again);
+    setTimeout(() => msg.remove(), 6000); $('player').appendChild(note);
     timer = setInterval(check, 45000);
   };
   /* a muted, hidden player tries the stream; if it plays, we switch to it */
