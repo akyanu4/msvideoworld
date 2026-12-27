@@ -6,191 +6,63 @@
 <meta name="robots" content="noindex, nofollow">
 <title>New live event | MS Video World</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-/* Moosa's tool: make a live-stream link for each event. */
-:root{--ink:#16121a;--muted:#5e5663;--line:#ece6ee;--accent:#d61f74;--accent-d:#ad145b;--blush:#fdecf4;--wa:#128c7e}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
-.wrap{max-width:1040px;margin:0 auto;padding:20px max(4vw,16px) 48px}
-header{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
-header i{width:32px;height:32px;border-radius:10px;background:var(--accent);display:grid;place-items:center;transform:rotate(-8deg)}
-h1{font-size:clamp(30px,4.6vw,44px);line-height:1.08;letter-spacing:-.02em;margin:24px 0 6px}
-.sub{color:var(--muted);margin:0 0 22px;max-width:40em}
-.cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:22px;align-items:start}
-.panel{border:1.5px solid var(--line);border-radius:24px;padding:22px}
-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700}
-.full{grid-column:1/-1}
-input,select{font:16px "Plus Jakarta Sans",sans-serif;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:#faf7fb;color:var(--ink);width:100%}
-input:focus,select:focus{outline:none;border-color:var(--accent);background:#fff}
-.hint{font-weight:500;color:var(--muted);font-size:13px}
+/* Hand-off: MS Video World makes its live events on the shared streaming site, with its details filled in. */
+:root{--ink:#16121a;--accent:#d61f74}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:#fff;color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;display:grid;place-items:center;padding:24px}
+main{max-width:460px;width:100%;text-align:center}
+h1{font-size:clamp(28px,6vw,38px);line-height:1.1;margin:0 0 10px;letter-spacing:-.02em}
+p{color:#5e5663;margin:0 0 18px}
+.box{border:1.5px solid #ece6ee;border-radius:20px;padding:20px;text-align:left;display:flex;flex-direction:column;gap:10px;margin-top:8px}
+label{font-weight:700;font-size:14px}
 .row{display:flex;gap:8px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;border:0;background:var(--accent);color:#fff;font:700 15px "Plus Jakarta Sans",sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
-.btn:hover{background:var(--accent-d);color:#fff}
-.btn:disabled{opacity:.6;cursor:wait}
-.soft{background:var(--blush);color:var(--ink)}
-.soft:hover{background:#f9d6e6;color:var(--ink)}
-.wa{background:var(--wa)}
-.wa:hover{background:#0d6e63}
-.err{color:#c0153d;font-weight:600;font-size:14px;margin:0;min-height:1.4em}
-.result{background:var(--ink);color:#fff;border-radius:24px;padding:22px}
-.result h2{font-size:22px;margin:0 0 4px}
-.result p{color:#cfc6d3;margin:0 0 14px;font-size:15px}
-.box{background:rgba(255,255,255,.08);border-radius:16px;padding:12px 14px;margin-bottom:10px}
-.box small{display:block;color:#a99fae;font-size:13px}
-.box code{display:block;font:600 14px/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;color:#fff}
-.box .pc{font:800 30px "Plus Jakarta Sans",sans-serif;letter-spacing:.25em}
-.acts{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
-.acts .btn{min-height:44px;font-size:14px;padding:0 16px}
-.ghost{background:rgba(255,255,255,.14)}
-.ghost:hover{background:rgba(255,255,255,.24)}
-.empty{color:var(--muted);font-size:15px}
-h3{font-size:18px;margin:26px 0 10px}
-ul.recent{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-.recent li{border:1.5px solid var(--line);border-radius:18px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
-.recent strong{display:block}
-.recent span{color:var(--muted);font-size:14px}
-.recent .acts{margin:0}
-.recent .btn{min-height:40px;font-size:14px;padding:0 14px}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
-.toast.on{opacity:1}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+input{flex:1;font:700 20px "Plus Jakarta Sans",sans-serif;letter-spacing:.2em;padding:10px 12px;border-radius:12px;border:1.5px solid #ece6ee;min-width:0}
+button,.go{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:999px;border:0;background:var(--accent);color:#fff;font:700 16px "Plus Jakarta Sans",sans-serif;cursor:pointer;text-decoration:none}
+.skip{display:inline-block;margin-top:14px;color:#5e5663;font-size:14px}
+.err{color:#c0153d;font-weight:600;font-size:14px;min-height:1.4em;margin:0}
 [hidden]{display:none !important}
-.sw{flex-direction:row;align-items:center;gap:10px;flex-wrap:wrap;cursor:pointer}
-.sw input{width:22px;height:22px;accent-color:var(--accent);padding:0;margin:0}
-@media (max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header><i><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i>MS Video World</header>
+<main>
 <h1>New live event</h1>
-<p class="sub">Fill in the couple and event, then share the link with the guests. Each event gets its own link. To change details later, edit the event below and send the new link.</p>
-
-<div class="cols">
-<div class="panel">
-<form id="f" autocomplete="off">
-<label for="groom">Groom's name<input id="groom" required placeholder="Ayan"></label>
-<label for="bride">Bride's name<input id="bride" required placeholder="Sara"></label>
-<label for="event">Event<select id="event"><option>Nikah</option><option>Valima</option><option>Reception</option><option>Mehndi</option><option>Haldi</option><option>Engagement</option><option>Wedding</option><option value="">No event name</option></select></label>
-<label for="when">Date and time<input id="when" type="datetime-local"></label>
-<div class="full" id="ownerbox" hidden style="background:var(--blush);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px">
-<label for="owner">Owner PIN <span class="hint">Unlocks the saved MS Video World stream on this phone. Needed only once.</span></label>
-<span class="row"><input id="owner" inputmode="numeric" maxlength="12" style="letter-spacing:.2em;font-weight:700"><button type="button" class="btn" id="ownergo">Unlock</button></span>
-<p class="err" id="ownererr" role="alert" style="min-height:0"></p>
+<p id="msg">Opening the live event page with MS Video World's details…</p>
+<div class="box" id="ownerbox" hidden>
+<label for="owner">Owner PIN <span style="font-weight:500;color:#5e5663">Unlocks the saved MS Video World stream. Needed once per phone.</span></label>
+<div class="row"><input id="owner" inputmode="numeric" maxlength="12"><button type="button" id="ownergo">Unlock</button></div>
+<p class="err" id="ownererr" role="alert"></p>
 </div>
-<label class="full" for="stream">YouTube stream link <span class="hint" id="streamhint">Filled in from your saved stream. Change it only for a different stream.</span><input id="stream" required placeholder="https://www.youtube.com/live/…" inputmode="url"></label>
-<label class="full sw" for="usepass"><input type="checkbox" id="usepass"> Protect with a passcode <span class="hint">Guests type it before they can watch</span></label>
-<label class="full" for="pass" id="passrow" hidden>Passcode <span class="hint">6 digits are easy for guests to type</span>
-<span class="row"><input id="pass" inputmode="numeric" maxlength="12" style="letter-spacing:.2em;font-weight:700"><button type="button" class="btn soft" id="newpass">New code</button></span></label>
-<p class="err full" id="err" role="alert"></p>
-<button class="btn full" type="submit" id="make">Create link</button>
-</form>
-</div>
-
-<div>
-<div class="result" id="result" hidden>
-<h2 id="r-title"></h2>
-<p id="r-meta"></p>
-<div class="box"><small>Link for guests</small><code id="r-link"></code></div>
-<div class="acts"><button type="button" class="btn ghost" data-copy="link">Copy link</button><a class="btn wa" id="wa-link" target="_blank" rel="noopener">Send link on WhatsApp</a><a class="btn ghost" id="r-open" target="_blank" rel="noopener">Open</a></div>
-<div id="r-passbox" hidden><div class="box"><small>Passcode</small><span class="pc" id="r-pass"></span></div>
-<div class="acts"><button type="button" class="btn ghost" data-copy="pass">Copy passcode</button><a class="btn wa" id="wa-pass" target="_blank" rel="noopener">Send passcode on WhatsApp</a></div>
-<p style="margin:0;font-size:13px;color:#a99fae">Send the link and passcode as two separate messages.</p></div>
-</div>
-<div class="panel" id="placeholder"><p class="empty" style="margin:0">Your guest link will appear here.</p></div>
-</div>
-</div>
-
-<h3>Events made on this phone</h3>
-<ul class="recent" id="recent"></ul>
-<p class="empty" id="none">None yet.</p>
-</div>
-<div class="toast" id="toast" role="status"></div>
+<a class="skip" id="skip" hidden>Continue without the saved stream</a>
+<noscript><a class="go" href="https://streaming-services-ten.vercel.app/live/new/">Open the live event page</a></noscript>
+</main>
 <script src="/live/lock.js"></script>
 <script>
 {
-const $ = id => document.getElementById(id);
-const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (_) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} } };
-const newCode = () => String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, '0');
-const fmtWhen = v => { if (!v) return ''; const d = new Date(v); if (isNaN(d)) return ''; return d.toLocaleString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }); };
-const toast = t => { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 1800); };
-let current = null, editing = null;
-const syncPass = () => { $('passrow').hidden = !$('usepass').checked; if ($('usepass').checked && !$('pass').value) $('pass').value = newCode(); };
-$('usepass').addEventListener('change', syncPass);
-$('newpass').onclick = () => { $('pass').value = newCode(); };
-
+const TARGET = 'https://streaming-services-ten.vercel.app/live/new/';
+const STUDIO = {"n": "MS Video World", "ph": "+91 97007 60610", "ws": "msvideoworld.vercel.app", "tl": "Cinematography · Traditional video · Photography · Reels · WhatsApp invitations"};
 const DEFAULT_STREAM = 'AW1GrWoa8UXr8po5G0Cm14_Nf6T52kEDg45l0VDg3k-pRKqZDutIEFZLVXETpxGY4lkmfzCvpZrUacfnLQUVC4mSCh7w7l4weQAd1ogjWbEa6qJrq3GMwrBIJCYDbORf';
-$('stream').value = store.get('msvw-stream', '');
-if (!$('stream').value) $('ownerbox').hidden = false;
-$('ownergo').onclick = async () => {
-  $('ownererr').textContent = ''; $('ownergo').disabled = true;
-  try { const d = await MSVW.open(DEFAULT_STREAM, $('owner').value.replace(/\s/g, '')); $('stream').value = d.url; store.set('msvw-stream', d.url); $('ownerbox').hidden = true; toast('Stream unlocked'); }
-  catch (_) { $('ownererr').textContent = 'That PIN is not right.'; }
-  $('ownergo').disabled = false;
+const read = k => { try { return JSON.parse(localStorage.getItem(k)) || ''; } catch (_) { return ''; } };
+const go = stream => {
+  const q = new URLSearchParams(STUDIO); if (stream) q.set('stream', stream);
+  location.replace(TARGET + '#' + q.toString());
 };
-
-function showResult(ev) {
-  current = ev;
-  $('r-title').textContent = ev.g + ' weds ' + ev.b;
-  $('r-meta').textContent = [ev.e, ev.w].filter(Boolean).join(' · ') || 'Live stream';
-  $('r-link').textContent = ev.link; $('r-open').href = ev.link;
-  $('r-passbox').hidden = !ev.code; $('r-pass').textContent = ev.code || '';
-  $('wa-pass').href = 'https://wa.me/?text=' + encodeURIComponent('Passcode to watch the live stream: ' + (ev.code || ''));
-  const intro = 'You are invited to watch ' + ev.g + ' weds ' + ev.b + (ev.e ? ' (' + ev.e + ')' : '') + ' live' + (ev.w ? ' on ' + ev.w : '') + '. Open this link:\n' + ev.link;
-  $('wa-link').href = 'https://wa.me/?text=' + encodeURIComponent(intro);
-  $('result').hidden = false; $('placeholder').hidden = true;
+const saved = read('msvw-stream');
+if (saved || !DEFAULT_STREAM) go(saved);
+else {
+  document.getElementById('msg').textContent = 'Enter the owner PIN once, then you will go to the live event page with your stream filled in.';
+  document.getElementById('ownerbox').hidden = false;
+  const skip = document.getElementById('skip'); skip.hidden = false; skip.href = TARGET + '#' + new URLSearchParams(STUDIO).toString();
+  document.getElementById('ownergo').onclick = async () => {
+    document.getElementById('ownererr').textContent = '';
+    try { const d = await window.MSVW.open(DEFAULT_STREAM, document.getElementById('owner').value.replace(/\s/g, ''));
+      try { localStorage.setItem('msvw-stream', JSON.stringify(d.url)); } catch (_) {}
+      go(d.url);
+    } catch (_) { document.getElementById('ownererr').textContent = 'That PIN is not right.'; }
+  };
 }
-
-function renderRecent() {
-  const list = store.get('msvw-events', []);
-  $('none').hidden = list.length > 0;
-  $('recent').replaceChildren(...list.map((ev, i) => {
-    const li = document.createElement('li');
-    const info = document.createElement('div');
-    const s = document.createElement('strong'); s.textContent = ev.g + ' weds ' + ev.b;
-    const m = document.createElement('span'); m.textContent = [ev.e, ev.w, ev.code ? 'Passcode ' + ev.code : 'No passcode'].filter(Boolean).join(' · ');
-    info.append(s, m);
-    const acts = document.createElement('div'); acts.className = 'acts';
-    const mk = (label, cls, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ' + cls; b.textContent = label; b.onclick = fn; return b; };
-    acts.append(
-      mk('Show', 'soft', () => { showResult(ev); window.scrollTo({ top: 0, behavior: 'smooth' }); }),
-      mk('Edit', 'soft', () => { editing = ev.link; $('groom').value = ev.g; $('bride').value = ev.b; $('event').value = ev.e || ''; $('when').value = ev.wRaw || ''; $('usepass').checked = !!ev.code; $('pass').value = ev.code || ''; syncPass(); $('stream').value = ev.streamText || $('stream').value; window.scrollTo({ top: 0, behavior: 'smooth' }); $('groom').focus(); toast('Change the details, then Create link'); }),
-      mk('Remove', 'soft', () => { const l = store.get('msvw-events', []); l.splice(i, 1); store.set('msvw-events', l); renderRecent(); })
-    );
-    li.append(info, acts);
-    return li;
-  }));
-}
-
-$('f').addEventListener('submit', async e => {
-  e.preventDefault(); $('err').textContent = '';
-  const s = MSVW.parseStream($('stream').value);
-  if (!s) { $('err').textContent = 'Paste a YouTube live or video link (or a channel link).'; return; }
-  const code = $('usepass').checked ? $('pass').value.replace(/\s/g, '') : '';
-  if ($('usepass').checked && code.length < 4) { $('err').textContent = 'Use a passcode of at least 4 characters.'; return; }
-  $('make').disabled = true; $('make').textContent = 'Creating…';
-  try {
-    const ev = { g: $('groom').value.trim(), b: $('bride').value.trim(), e: $('event').value, wRaw: $('when').value, w: fmtWhen($('when').value), code, streamText: $('stream').value.trim() };
-    const token = await MSVW.sealShort({ g: ev.g, b: ev.b, e: ev.e, wRaw: ev.wRaw, s }, code);
-    ev.link = location.origin + '/w#' + token;
-    store.set('msvw-stream', ev.streamText);
-    const list = store.get('msvw-events', []).filter(x => x.link !== editing && !(x.g === ev.g && x.b === ev.b && x.e === ev.e)); editing = null;
-    list.unshift(ev); store.set('msvw-events', list.slice(0, 30));
-    showResult(ev); renderRecent(); if ($('usepass').checked) $('pass').value = newCode(); toast('Link created');
-  } catch (_) { $('err').textContent = 'Could not create the link on this browser. Please try Chrome.'; }
-  $('make').disabled = false; $('make').textContent = 'Create link';
-});
-
-document.addEventListener('click', async e => {
-  const b = e.target.closest('[data-copy]'); if (!b || !current) return;
-  const text = b.dataset.copy === 'pass' ? (current.code || '') : current.link;
-  try { await navigator.clipboard.writeText(text); toast('Copied'); }
-  catch (_) { prompt('Copy this:', text); }
-});
-renderRecent();
 }
 </script>
 </body>
