@@ -127,17 +127,9 @@ function playLive(id) {
     p.getIframe().parentElement.classList.remove('hidden');
     withSound(p);
   };
-  /* 1. try the stream with sound (allowed after the guest's tap in most browsers) */
-  const [lb, li] = box();
-  const lp = new YT.Player(li, { videoId: id, playerVars: YTVARS, events: {
-    onReady: e => e.target.playVideo(),
-    onStateChange: e => { if (!live && e.data === YT.PlayerState.PLAYING) goLive(lp); },
-    onError: () => { if (!live) startPromo(); } } });
-  /* 2. not playing after a few seconds: play the promo, with sound if the browser allows */
+  /* 1. play the promo straight away, with sound if the browser allows */
   const startPromo = () => {
     if (promo || live) return;
-    try { lp.stopVideo(); lp.destroy(); } catch (_) {}
-    lb.remove();
     const [, pi] = box('promo');
     let playing = false;
     promo = new YT.Player(pi, { videoId: PROMO, playerVars: Object.assign({}, YTVARS, { loop: 1, playlist: PROMO }), events: {
@@ -152,7 +144,7 @@ function playLive(id) {
     timer = setInterval(check, 45000);
     check();
   };
-  /* 3. a muted, hidden player keeps trying the stream; when it plays, switch to it with sound */
+  /* 2. a muted, hidden player checks the stream now and every 45 s; when it plays, switch to it with sound */
   function check() {
     if (live || document.hidden) return;
     if (checker) { try { checker.destroy(); } catch (_) {} if (checker.box) checker.box.remove(); checker = null; }
@@ -162,7 +154,7 @@ function playLive(id) {
       onStateChange: e => { if (!live && e.data === YT.PlayerState.PLAYING) { checker = null; goLive(c); } } } });
     c.box = cb; checker = c;
   }
-  setTimeout(() => { if (!live) startPromo(); }, 9000);
+  startPromo();
   /* the advert never plays unseen: pause it when the page is hidden, resume and re-check when it is back */
   document.addEventListener('visibilitychange', () => {
     if (live || !promo) return;
