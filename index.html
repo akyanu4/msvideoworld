@@ -111,6 +111,11 @@ h2{font-size:clamp(32px,4.2vw,48px);font-weight:800}
 .cover-text{position:absolute;left:24px;right:24px;bottom:20px;display:flex;flex-direction:column}
 .cover-text strong{font-size:clamp(20px,2.4vw,28px);font-weight:800;line-height:1.15}
 .cover-text span{color:#e7dfe9;font-size:15px}
+.pbar{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.pbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:rgba(255,255,255,.12);color:#fff;font:700 15px "Plus Jakarta Sans",sans-serif;text-decoration:none;cursor:pointer;transition:background .2s}
+.pbtn:hover{background:rgba(255,255,255,.22);color:#fff}
+.pnote{margin:8px 0 0;font-size:13px;color:#a99fae}
+.player:fullscreen{border-radius:0}
 /* packages */
 .pk{background:var(--blush)}
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px;margin-top:32px}
@@ -164,7 +169,7 @@ dialog::backdrop{background:rgba(22,18,26,.6);backdrop-filter:blur(4px)}
 .qi{padding:0 24px 24px}
 .qi h3{font-size:18px;font-weight:800;margin:0 0 12px}
 @media (max-width:860px){.live .wrap,.hero .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}.stage{order:0}}
-@media (max-width:600px){.links a:not(.btn){display:none}.s1{left:-4px}.s2{right:-4px}form{grid-template-columns:minmax(0,1fr);padding:20px}.contact{border-radius:28px}}
+@media (max-width:600px){.cover-play{width:56px;height:56px;margin:-38px 0 0 -28px}.cover-play svg{width:24px;height:24px}.cover-text{left:16px;bottom:12px}.cover-text strong{font-size:18px}.cover-text span{font-size:13px}.links a:not(.btn){display:none}.s1{left:-4px}.s2{right:-4px}form{grid-template-columns:minmax(0,1fr);padding:20px}.contact{border-radius:28px}}
 @media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important}.onair i{animation:none}}
 </style>
 </head>
@@ -221,12 +226,18 @@ dialog::backdrop{background:rgba(22,18,26,.6);backdrop-filter:blur(4px)}
 
 <section class="live" id="live" aria-labelledby="live-title">
 <div class="wrap">
-<div class="player" id="player"><button type="button" class="cover" id="live-play" aria-label="Play the Ayan weds Sara live stream">
+<div><div class="player" id="player"><button type="button" class="cover" id="live-play" aria-label="Play the Ayan weds Sara live stream">
 <img src="https://i.ytimg.com/vi/xpqD48p86yc/hqdefault.jpg" alt="" onerror="this.remove()">
 <span class="cover-tint"></span>
 <span class="cover-play"><svg width="34" height="34" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
 <span class="cover-text"><strong>Ayan weds Sara</strong><span>Tap to watch the live stream</span></span>
 </button></div>
+<div class="pbar">
+<button type="button" class="pbtn" id="live-full"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen</button>
+<a class="pbtn" id="live-cast" href="https://www.youtube.com/watch?v=xpqD48p86yc" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><path d="M2 12a8 8 0 0 1 8 8M2 16a4 4 0 0 1 4 4"/><circle cx="2.5" cy="19.5" r=".5" fill="currentColor"/></svg>Cast to TV</a>
+</div>
+<p class="pnote">Cast to TV opens the stream in the YouTube app. Tap the cast icon there to send it to your TV or Chromecast.</p>
+</div>
 <div>
 <span class="onair"><i></i>Live streaming</span>
 <h2 id="live-title">Ayan weds Sara, live</h2>
@@ -356,9 +367,14 @@ tabs.forEach(b=>b.addEventListener('click',()=>render(b.dataset.f)));
 render('All');
 document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('f-type').value=a.dataset.pick;}));
 
-/* live player loads only when tapped */
-document.getElementById('live-play')?.addEventListener('click',()=>{const box=document.getElementById('player');
-box.innerHTML='<iframe src="https://www.youtube.com/embed/xpqD48p86yc?autoplay=1&rel=0&playsinline=1" title="Ayan weds Sara, live stream" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';});
+/* live player loads only when tapped; full screen and cast */
+const livePlayer=document.getElementById('player');
+const loadLive=()=>{if(!livePlayer.querySelector('iframe'))livePlayer.innerHTML='<iframe src="https://www.youtube.com/embed/xpqD48p86yc?autoplay=1&rel=0&playsinline=1&fs=1" title="Ayan weds Sara, live stream" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';};
+document.getElementById('live-play')?.addEventListener('click',loadLive);
+document.getElementById('live-full')?.addEventListener('click',()=>{loadLive();
+const el=livePlayer,req=el.requestFullscreen||el.webkitRequestFullscreen;
+if(req){Promise.resolve(req.call(el)).catch(()=>{location.href='https://www.youtube.com/watch?v=xpqD48p86yc';});}
+else{location.href='https://www.youtube.com/watch?v=xpqD48p86yc';}});
 
 /* quote form -> WhatsApp */
 document.getElementById('quote').addEventListener('submit',e=>{e.preventDefault();
