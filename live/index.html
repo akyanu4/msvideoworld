@@ -36,6 +36,14 @@ input:focus{outline:none;border-color:var(--accent)}
 .player{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#000;margin-top:24px;box-shadow:0 30px 60px -30px #000}
 .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .player:fullscreen{border-radius:0}
+.card{position:absolute;inset:0;border:0;padding:0;margin:0;cursor:pointer;color:#fff;font:inherit;text-align:center;background:radial-gradient(90% 90% at 50% 20%,#7a1f4f,#2a0f22 60%,#16121a);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;overflow:hidden}
+.card::before,.card::after{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;border:1px solid rgba(255,214,235,.18)}
+.card::before{top:-35%;left:-20%}.card::after{bottom:-40%;right:-25%}
+.card .names{font-size:clamp(26px,6vw,54px);font-weight:800;line-height:1.05;letter-spacing:-.02em;padding:0 16px;text-wrap:balance}
+.card .weds{display:block;font-size:.45em;font-weight:600;color:#ffb8d8;letter-spacing:.08em;margin:2px 0}
+.card .when{color:#f0dbe6;font-size:clamp(14px,2.2vw,18px)}
+.card .go{margin-top:12px;display:inline-flex;align-items:center;gap:8px;background:var(--accent);border-radius:999px;padding:10px 20px;font-weight:700;font-size:15px}
+.card:hover .go{background:var(--accent-d)}
 .bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .ghost{background:rgba(255,255,255,.12)}
 .ghost:hover{background:rgba(255,255,255,.22)}
@@ -68,7 +76,7 @@ footer a{color:#fff}
 <button type="button" class="btn ghost" id="full"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen</button>
 <a class="btn ghost" id="cast" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><path d="M2 12a8 8 0 0 1 8 8M2 16a4 4 0 0 1 4 4"/></svg>Cast to TV</a>
 </div>
-<small>Cast to TV opens the stream in the YouTube app. Tap the cast icon there to send it to your TV or Chromecast. If the player says it is waiting, the stream has not started yet.</small>
+<small>Cast to TV opens the stream in the YouTube app. Tap the cast icon there to send it to your TV or Chromecast. If the stream has not started yet, the player will say it is waiting. Please come back at the time shown.</small>
 </div>
 
 <div class="bad" id="bad" hidden><p style="margin:0">This link looks incomplete. Please open the full link exactly as it was sent to you on WhatsApp.</p></div>
@@ -91,12 +99,20 @@ function show(d) {
   document.title = ($('title').textContent) + ' | MS Video World';
   const meta = $('meta');
   [d.e, d.w].filter(Boolean).forEach(x => { const c = document.createElement('span'); c.className = 'chip'; c.textContent = x; meta.appendChild(c); });
-  const f = document.createElement('iframe');
-  f.src = u.embed; f.title = $('title').textContent + ', live stream';
-  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
-  $('player').replaceChildren(f);
+  const load = () => { if ($('player').querySelector('iframe')) return;
+    const f = document.createElement('iframe');
+    f.src = u.embed; f.title = $('title').textContent + ', live stream';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
+    $('player').replaceChildren(f); };
+  const card = document.createElement('button'); card.type = 'button'; card.className = 'card'; card.setAttribute('aria-label', 'Watch ' + $('title').textContent + ' live');
+  const nm = document.createElement('span'); nm.className = 'names';
+  if (d.g && d.b) { nm.append(d.g); const w = document.createElement('span'); w.className = 'weds'; w.textContent = 'weds'; nm.append(w, d.b); } else nm.textContent = $('title').textContent;
+  const wh = document.createElement('span'); wh.className = 'when'; wh.textContent = [d.e, d.w].filter(Boolean).join(' · ');
+  const go = document.createElement('span'); go.className = 'go'; go.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Tap to watch live';
+  card.append(nm, wh, go); card.addEventListener('click', load);
+  $('player').replaceChildren(card);
   $('cast').href = u.watch;
-  $('full').onclick = () => { const el = $('player'), r = el.requestFullscreen || el.webkitRequestFullscreen;
+  $('full').onclick = () => { load(); const el = $('player'), r = el.requestFullscreen || el.webkitRequestFullscreen;
     if (r) Promise.resolve(r.call(el)).catch(() => { location.href = u.watch; }); else location.href = u.watch; };
   $('locked').hidden = true; $('open').hidden = false;
 }
