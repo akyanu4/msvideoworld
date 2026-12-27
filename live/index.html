@@ -36,6 +36,11 @@ input:focus{outline:none;border-color:var(--accent)}
 .player{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#000;margin-top:24px;box-shadow:0 30px 60px -30px #000}
 .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .player:fullscreen{border-radius:0}
+.player .yt{position:absolute;inset:0}
+.player .yt iframe{width:100%;height:100%}
+.player .hidden{visibility:hidden}
+.waitnote{position:absolute;left:12px;right:12px;top:12px;z-index:3;background:rgba(10,10,12,.78);color:#fff;border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.4;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.waitnote button{border:0;border-radius:999px;background:#fff;color:#16121a;font:700 14px inherit;padding:8px 14px;cursor:pointer;min-height:36px}
 .card{position:absolute;inset:0;border:0;padding:0;margin:0;cursor:pointer;color:#fff;font:inherit;text-align:center;background:radial-gradient(90% 90% at 50% 20%,#7a1f4f,#2a0f22 60%,#16121a);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;overflow:hidden}
 .card::before,.card::after{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;border:1px solid rgba(255,214,235,.18)}
 .card::before{top:-35%;left:-20%}.card::after{bottom:-40%;right:-25%}
@@ -92,18 +97,71 @@ const KEY = 'msvw-live-' + token.slice(0, 40);
 const $ = id => document.getElementById(id);
 if (!/^[\w-]{30,}$/.test(token)) { $('locked').hidden = true; $('bad').hidden = false; }
 
+const PROMO = 'DR9gwzN1JoA';
+const YTVARS = { autoplay: 1, rel: 0, playsinline: 1, fs: 1, iv_load_policy: 3 };
+let ytLoading = null;
+function withYT(ok, fail) {
+  if (window.YT && YT.Player) return ok();
+  if (!ytLoading) ytLoading = new Promise((res, rej) => { window.onYouTubeIframeAPIReady = res; const sc = document.createElement('script'); sc.src = 'https://www.youtube.com/iframe_api'; sc.onerror = rej; document.head.appendChild(sc); setTimeout(rej, 12000); });
+  ytLoading.then(ok, fail);
+}
+function box(cls) { const b = document.createElement('div'); b.className = 'yt' + (cls ? ' ' + cls : ''); const inner = document.createElement('div'); b.appendChild(inner); $('player').appendChild(b); return [b, inner]; }
+/* Try the stream; if it is not playing within a few seconds, play the promo and keep checking. */
+function playLive(id) {
+  $('player').replaceChildren();
+  const [lb, li] = box();
+  let live = false, promo = null, timer = null, checker = null;
+  const goLive = p => { live = true; clearInterval(timer); if (promo) { try { promo.destroy(); } catch (_) {} promo = null; }
+    $('player').querySelectorAll('.waitnote,.promo').forEach(x => x.remove());
+    if (p !== lp) { try { lp.destroy(); } catch (_) {} lb.remove(); }
+    try { p.unMute(); p.setVolume(100); p.playVideo(); } catch (_) {}
+    const box_ = p.getIframe && p.getIframe().parentElement; if (box_) box_.classList.remove('hidden'); };
+  const lp = new YT.Player(li, { videoId: id, playerVars: Object.assign({}, YTVARS, { mute: 1 }), events: {
+    onReady: e => { e.target.mute(); e.target.playVideo(); },
+    onStateChange: e => { if (!live && e.data === YT.PlayerState.PLAYING) goLive(lp); },
+    onError: () => { if (!live) startPromo(); } } });
+  const startPromo = () => {
+    if (promo || live) return;
+    try { lp.stopVideo(); } catch (_) {}
+    lb.classList.add('hidden');
+    const [pb, pi] = box('promo');
+    promo = new YT.Player(pi, { videoId: PROMO, playerVars: Object.assign({}, YTVARS, { loop: 1, playlist: PROMO }) });
+    const note = document.createElement('div'); note.className = 'waitnote';
+    const msg = document.createElement('span'); msg.textContent = 'The live stream has not started yet. It will switch here by itself when it begins.';
+    const again = document.createElement('button'); again.type = 'button'; again.textContent = 'Check now'; again.onclick = check;
+    note.append(msg, again); $('player').appendChild(note);
+    timer = setInterval(check, 45000);
+  };
+  /* a muted, hidden player tries the stream; if it plays, we switch to it */
+  function check() {
+    if (live) return;
+    if (checker) { try { checker.destroy(); } catch (_) {} checker.box.remove(); checker = null; }
+    const [cb, ci] = box('hidden');
+    checker = new YT.Player(ci, { videoId: id, playerVars: Object.assign({}, YTVARS, { mute: 1 }), events: {
+      onReady: e => { e.target.mute(); e.target.playVideo(); },
+      onStateChange: e => { if (!live && e.data === YT.PlayerState.PLAYING) { const c = checker; checker = null; c.box = cb; goLive(c); } } } });
+    checker.box = cb;
+  }
+  setTimeout(() => { if (!live) startPromo(); }, 9000);
+}
+
+let shown = false;
 function show(d) {
+  if (shown) return; shown = true;
   const u = MSVW.urls(d.s); if (!u) return;
   const names = [d.g, d.b].filter(Boolean).join(' weds ');
   $('title').textContent = names || d.t || 'Live stream';
   document.title = ($('title').textContent) + ' | MS Video World';
   const meta = $('meta');
   [d.e, d.w].filter(Boolean).forEach(x => { const c = document.createElement('span'); c.className = 'chip'; c.textContent = x; meta.appendChild(c); });
-  const load = () => { if ($('player').querySelector('iframe')) return;
-    const f = document.createElement('iframe');
+  const plainIframe = () => { const f = document.createElement('iframe');
     f.src = u.embed; f.title = $('title').textContent + ', live stream';
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
     $('player').replaceChildren(f); };
+  let started = false;
+  const load = () => { if (started) return; started = true;
+    if (d.s.kind !== 'video') { plainIframe(); return; }
+    withYT(() => playLive(d.s.id), plainIframe); };
   const card = document.createElement('button'); card.type = 'button'; card.className = 'card'; card.setAttribute('aria-label', 'Watch ' + $('title').textContent + ' live');
   const nm = document.createElement('span'); nm.className = 'names';
   if (d.g && d.b) { nm.append(d.g); const w = document.createElement('span'); w.className = 'weds'; w.textContent = 'weds'; nm.append(w, d.b); } else nm.textContent = $('title').textContent;
