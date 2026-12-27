@@ -39,8 +39,8 @@ input:focus{outline:none;border-color:var(--accent)}
 .player .yt{position:absolute;inset:0}
 .player .yt iframe{width:100%;height:100%}
 .player .hidden{visibility:hidden}
-.waitnote{position:absolute;left:12px;right:12px;top:12px;z-index:3;background:rgba(10,10,12,.78);color:#fff;border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.4;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.waitnote button{border:0;border-radius:999px;background:#fff;color:#16121a;font:700 14px inherit;padding:8px 14px;cursor:pointer;min-height:36px}
+.waitnote{position:absolute;left:10px;top:10px;max-width:calc(100% - 20px);z-index:3;background:rgba(10,10,12,.72);color:#fff;border-radius:12px;padding:6px 8px 6px 12px;font-size:13px;line-height:1.4;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.waitnote{gap:8px}.waitnote span{flex:1 1 160px}.waitnote button{border:0;border-radius:999px;background:#fff;color:#16121a;font:700 13px inherit;padding:6px 12px;cursor:pointer;min-height:32px}
 .card{position:absolute;inset:0;border:0;padding:0;margin:0;cursor:pointer;color:#fff;font:inherit;text-align:center;background:radial-gradient(90% 90% at 50% 20%,#7a1f4f,#2a0f22 60%,#16121a);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;overflow:hidden}
 .card::before,.card::after{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;border:1px solid rgba(255,214,235,.18)}
 .card::before{top:-35%;left:-20%}.card::after{bottom:-40%;right:-25%}
@@ -125,11 +125,12 @@ function playLive(id) {
     try { lp.stopVideo(); } catch (_) {}
     lb.classList.add('hidden');
     const [pb, pi] = box('promo');
-    promo = new YT.Player(pi, { videoId: PROMO, playerVars: Object.assign({}, YTVARS, { loop: 1, playlist: PROMO }) });
+    promo = new YT.Player(pi, { videoId: PROMO, playerVars: Object.assign({}, YTVARS, { loop: 1, playlist: PROMO, mute: 1 }), events: { onReady: e => { e.target.mute(); e.target.playVideo(); } } });
     const note = document.createElement('div'); note.className = 'waitnote';
-    const msg = document.createElement('span'); msg.textContent = 'The live stream has not started yet. It will switch here by itself when it begins.';
+    const msg = document.createElement('span'); msg.textContent = 'Live stream starts soon. Showing our film meanwhile.';
     const again = document.createElement('button'); again.type = 'button'; again.textContent = 'Check now'; again.onclick = check;
-    note.append(msg, again); $('player').appendChild(note);
+    const snd = document.createElement('button'); snd.type = 'button'; snd.textContent = 'Sound on'; snd.onclick = () => { try { promo.unMute(); promo.setVolume(100); promo.playVideo(); } catch (_) {} snd.remove(); };
+    note.append(msg, snd, again); $('player').appendChild(note);
     timer = setInterval(check, 45000);
   };
   /* a muted, hidden player tries the stream; if it plays, we switch to it */
