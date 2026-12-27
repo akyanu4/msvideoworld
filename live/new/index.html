@@ -169,8 +169,8 @@ $('f').addEventListener('submit', async e => {
   $('make').disabled = true; $('make').textContent = 'Creating…';
   try {
     const ev = { g: $('groom').value.trim(), b: $('bride').value.trim(), e: $('event').value, wRaw: $('when').value, w: fmtWhen($('when').value), code, streamText: $('stream').value.trim() };
-    const token = await MSVW.seal({ g: ev.g, b: ev.b, e: ev.e, w: ev.w, s }, code);
-    ev.link = location.origin + '/live/#' + token;
+    const token = await MSVW.sealShort({ g: ev.g, b: ev.b, e: ev.e, wRaw: ev.wRaw, s }, code);
+    ev.link = location.origin + '/w#' + token;
     store.set('msvw-stream', ev.streamText);
     const list = store.get('msvw-events', []).filter(x => x.link !== editing && !(x.g === ev.g && x.b === ev.b && x.e === ev.e)); editing = null;
     list.unshift(ev); store.set('msvw-events', list.slice(0, 30));

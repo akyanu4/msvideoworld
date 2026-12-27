@@ -82,7 +82,7 @@ window.addEventListener('hashchange', () => location.reload());
 const token = location.hash.slice(1);
 const KEY = 'msvw-live-' + token.slice(0, 40);
 const $ = id => document.getElementById(id);
-if (!/^[\w-]{40,}$/.test(token)) { $('locked').hidden = true; $('bad').hidden = false; }
+if (!/^[\w-]{30,}$/.test(token)) { $('locked').hidden = true; $('bad').hidden = false; }
 
 function show(d) {
   const u = MSVW.urls(d.s); if (!u) return;
@@ -103,12 +103,12 @@ function show(d) {
 $('unlock').addEventListener('submit', async e => {
   e.preventDefault(); $('err').textContent = ''; $('go').disabled = true; $('go').textContent = 'Checking…';
   const code = $('code').value.replace(/\s/g, '');
-  try { const d = await MSVW.open(token, code); try { localStorage.setItem(KEY, code); } catch (_) {} show(d); }
+  try { const d = await MSVW.openAny(token, code); try { localStorage.setItem(KEY, code); } catch (_) {} show(d); }
   catch (_) { $('err').textContent = 'That passcode is not right. Please check the message you were sent.'; }
   $('go').disabled = false; $('go').textContent = 'Watch the stream';
 });
 let saved = ''; try { saved = localStorage.getItem(KEY) || ''; } catch (_) {}
-if (saved && token) MSVW.open(token, saved).then(show).catch(() => { try { localStorage.removeItem(KEY); } catch (_) {} });
+if (saved && token) MSVW.openAny(token, saved).then(show).catch(() => { try { localStorage.removeItem(KEY); } catch (_) {} });
 }
 </script>
 </body>
