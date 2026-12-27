@@ -178,7 +178,7 @@ dialog::backdrop{background:rgba(22,18,26,.6);backdrop-filter:blur(4px)}
 <div class="wrap">
 <a class="brand" href="#top" aria-label="MS Video World home"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i>MS Video World</a>
 <nav class="links" aria-label="Main">
-<a href="#live" class="navlive"><i></i>Live</a>
+<a href="#live" class="navlive"><i></i>Live streaming</a>
 <a href="#services">Services</a>
 <a href="#packages">Packages</a>
 <a href="#process">How we work</a>
@@ -226,25 +226,17 @@ dialog::backdrop{background:rgba(22,18,26,.6);backdrop-filter:blur(4px)}
 
 <section class="live" id="live" aria-labelledby="live-title">
 <div class="wrap">
-<div><div class="player" id="player"><button type="button" class="cover" id="live-play" aria-label="Play the Ayan weds Sara live stream">
-<img src="https://i.ytimg.com/vi/xpqD48p86yc/hqdefault.jpg" alt="" onerror="this.remove()">
+<div class="player" aria-hidden="true"><div class="cover" style="cursor:default">
 <span class="cover-tint"></span>
-<span class="cover-play"><svg width="34" height="34" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
-<span class="cover-text"><strong>Ayan weds Sara</strong><span>Tap to watch the live stream</span></span>
-</button></div>
-<div class="pbar">
-<button type="button" class="pbtn" id="live-full"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen</button>
-<a class="pbtn" id="live-cast" href="https://www.youtube.com/watch?v=xpqD48p86yc" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><path d="M2 12a8 8 0 0 1 8 8M2 16a4 4 0 0 1 4 4"/><circle cx="2.5" cy="19.5" r=".5" fill="currentColor"/></svg>Cast to TV</a>
-</div>
-<p class="pnote">Cast to TV opens the stream in the YouTube app. Tap the cast icon there to send it to your TV or Chromecast.</p>
-</div>
+<span class="cover-play"><svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span>
+<span class="cover-text"><strong>Private live stream</strong><span>Only guests with the link and passcode can watch</span></span>
+</div></div>
 <div>
 <span class="onair"><i></i>Live streaming</span>
-<h2 id="live-title">Ayan weds Sara, live</h2>
-<p class="lead">Watch the celebration as it happens, wherever you are. After the event, the full recording stays here to watch again.</p>
+<h2 id="live-title">Your event, live for family far away</h2>
+<p class="lead">We stream weddings and functions in full HD. Each event gets its own private page and passcode, so only the guests you invite can watch, on a phone, a laptop or a TV.</p>
 <div class="ctas" style="margin-top:24px">
-<a class="btn btn-main" href="https://www.youtube.com/watch?v=xpqD48p86yc" target="_blank" rel="noopener">Open on YouTube</a>
-<a class="btn btn-ghost" href="https://www.youtube.com/channel/UCn5J7zggR3cV4sCYlEjgZJA/streams" target="_blank" rel="noopener">Past streams</a>
+<a class="btn btn-main" href="#contact" data-pick="Live streaming">Book live streaming</a>
 </div>
 </div>
 </div>
@@ -304,7 +296,7 @@ dialog::backdrop{background:rgba(22,18,26,.6);backdrop-filter:blur(4px)}
 <form id="quote">
 <label class="full" for="f-name">Your name<input id="f-name" type="text" autocomplete="name"></label>
 <label for="f-date">Event date<input id="f-date" type="date"></label>
-<label for="f-type">Service<select id="f-type"><option>Wedding film + photos</option><option>Cinematography</option><option>Traditional video and photography</option><option>Pre-wedding teaser or reels</option><option>Event coverage</option><option>Portrait or family</option><option>Brand or product</option><option>Drone / aerial</option><option>WhatsApp invitation video</option><option>Editing only</option></select></label>
+<label for="f-type">Service<select id="f-type"><option>Wedding film + photos</option><option>Cinematography</option><option>Traditional video and photography</option><option>Pre-wedding teaser or reels</option><option>Event coverage</option><option>Live streaming</option><option>Portrait or family</option><option>Brand or product</option><option>Drone / aerial</option><option>WhatsApp invitation video</option><option>Editing only</option></select></label>
 <label class="full" for="f-msg">Details<textarea id="f-msg" rows="4" placeholder="Venue, number of days, anything special"></textarea></label>
 <button type="submit" class="btn btn-wa full">Send on WhatsApp</button>
 <p class="note full">Opens WhatsApp with your details ready to send to Moosa.</p>
@@ -348,7 +340,7 @@ const SERVICES=[
 {kind:'Video',title:'Reels and music videos',desc:'Short-form content for Instagram, YouTube and WhatsApp status.',incl:'Vertical and wide formats, colour grade'},
 {kind:'Video',title:'Event coverage',desc:'Birthdays, engagements, religious functions, conferences and stage shows.',incl:'Single or multi-camera, same-week edit'},
 {kind:'Video',title:'Drone and aerial',desc:'Sweeping aerial shots of venues, properties and outdoor events.',incl:'4K aerial video and stills, where permitted'},
-{kind:'Video',title:'Live streaming',desc:'Stream your event so family and guests far away can watch live.',incl:'YouTube or private link, LED screen feed',live:true},
+{kind:'Video',title:'Live streaming',desc:'Stream your event so family and guests far away can watch live.',incl:'Private page and passcode, LED screen feed',live:true},
 {kind:'Video',title:'Corporate and promo videos',desc:'Brand stories, product launches, testimonials and training videos.',incl:'Script help, interviews, captions'},
 {kind:'Video',title:'Editing and post-production',desc:'Send us your footage and we cut, grade, mix and title it.',incl:'Colour, sound, motion titles, subtitles'},
 {kind:'Photo',title:'Traditional and candid photography',desc:'Posed family groups and natural candid moments, from getting ready to the reception.',incl:'Edited gallery, album design'},
@@ -361,20 +353,11 @@ const grid=document.getElementById('grid'),tabs=[...document.querySelectorAll('.
 const render=f=>{grid.innerHTML=SERVICES.filter(s=>f==='All'||s.kind===f).map(s=>`<article class="svc${s.samples?' wa':''}">
 <div style="display:flex;justify-content:space-between;align-items:center"><span class="ic">${s.samples?IC.Wa:IC[s.kind]}</span><span class="kind">${esc(s.kind)}</span></div>
 <h3>${esc(s.title)}</h3><p>${esc(s.desc)}</p><p class="incl">${esc(s.incl)}</p>
-${s.samples?'<button type="button" class="btn btn-wa" data-open-samples>See invitation samples</button>':''}${s.live?'<a class="btn btn-main" href="#live">Watch live</a>':''}</article>`).join('');
+${s.samples?'<button type="button" class="btn btn-wa" data-open-samples>See invitation samples</button>':''}${s.live?'<a class="btn btn-main" href="#live">How it works</a>':''}</article>`).join('');
 tabs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===f)));};
 tabs.forEach(b=>b.addEventListener('click',()=>render(b.dataset.f)));
 render('All');
 document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('f-type').value=a.dataset.pick;}));
-
-/* live player loads only when tapped; full screen and cast */
-const livePlayer=document.getElementById('player');
-const loadLive=()=>{if(!livePlayer.querySelector('iframe'))livePlayer.innerHTML='<iframe src="https://www.youtube.com/embed/xpqD48p86yc?autoplay=1&rel=0&playsinline=1&fs=1" title="Ayan weds Sara, live stream" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';};
-document.getElementById('live-play')?.addEventListener('click',loadLive);
-document.getElementById('live-full')?.addEventListener('click',()=>{loadLive();
-const el=livePlayer,req=el.requestFullscreen||el.webkitRequestFullscreen;
-if(req){Promise.resolve(req.call(el)).catch(()=>{location.href='https://www.youtube.com/watch?v=xpqD48p86yc';});}
-else{location.href='https://www.youtube.com/watch?v=xpqD48p86yc';}});
 
 /* quote form -> WhatsApp */
 document.getElementById('quote').addEventListener('submit',e=>{e.preventDefault();
