@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<title>Private live stream | MS Video World</title>
-<meta property="og:title" content="Private live stream · MS Video World">
-<meta property="og:description" content="You're invited to watch live. Enter the passcode you were sent to open the stream.">
+<title>Live stream | MS Video World</title>
+<meta property="og:title" content="Live stream · MS Video World">
+<meta property="og:description" content="You're invited to watch the wedding live.">
 <meta property="og:image" content="https://msvideoworld.vercel.app/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -65,9 +65,9 @@ footer a{color:#fff}
 <div class="wrap">
 <header><i><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i>MS Video World</header>
 <h1 id="title">You're invited to watch live</h1>
-<div class="meta" id="meta"><span class="onair"><b></b>Private live stream</span></div>
+<div class="meta" id="meta"><span class="onair"><b></b>Live stream</span></div>
 
-<div id="locked">
+<div id="locked" hidden>
 <p>This stream is only for invited family and friends. Enter the passcode you were sent on WhatsApp.</p>
 <form id="unlock" autocomplete="off">
 <label for="code">Passcode</label>
@@ -211,7 +211,13 @@ $('unlock').addEventListener('submit', async e => {
   $('go').disabled = false; $('go').textContent = 'Watch the stream';
 });
 let saved = ''; try { saved = localStorage.getItem(KEY) || ''; } catch (_) {}
-if (saved && token) MSVW.openAny(token, saved).then(show).catch(() => { try { localStorage.removeItem(KEY); } catch (_) {} });
+const askCode = () => { if (!shown) $('locked').hidden = false; };
+if (/^[\w-]{30,}$/.test(token)) {
+  MSVW.openAny(token, '').then(show).catch(() => {
+    if (saved) MSVW.openAny(token, saved).then(show).catch(() => { try { localStorage.removeItem(KEY); } catch (_) {} askCode(); });
+    else askCode();
+  });
+}
 }
 </script>
 </body>

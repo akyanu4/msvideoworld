@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* Moosa's tool: make a private live-stream link and passcode for each event. */
+/* Moosa's tool: make a live-stream link for each event. */
 :root{--ink:#16121a;--muted:#5e5663;--line:#ece6ee;--accent:#d61f74;--accent-d:#ad145b;--blush:#fdecf4;--wa:#128c7e}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -65,7 +65,7 @@ ul.recent{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
 <div class="wrap">
 <header><i><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i>MS Video World</header>
 <h1>New live event</h1>
-<p class="sub">Fill in the couple and event, then share the link and passcode with the guests. Each event gets its own link. To change details later, edit the event below and send the new link.</p>
+<p class="sub">Fill in the couple and event, then share the link with the guests. Each event gets its own link. To change details later, edit the event below and send the new link.</p>
 
 <div class="cols">
 <div class="panel">
@@ -80,8 +80,6 @@ ul.recent{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
 <p class="err" id="ownererr" role="alert" style="min-height:0"></p>
 </div>
 <label class="full" for="stream">YouTube stream link <span class="hint" id="streamhint">Filled in from your saved stream. Change it only for a different stream.</span><input id="stream" required placeholder="https://www.youtube.com/live/…" inputmode="url"></label>
-<label class="full" for="pass">Passcode <span class="hint">6 digits are easy for guests to type</span>
-<span class="row"><input id="pass" required inputmode="numeric" maxlength="12" style="letter-spacing:.2em;font-weight:700"><button type="button" class="btn soft" id="newpass">New code</button></span></label>
 <p class="err full" id="err" role="alert"></p>
 <button class="btn full" type="submit" id="make">Create link</button>
 </form>
@@ -93,11 +91,8 @@ ul.recent{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
 <p id="r-meta"></p>
 <div class="box"><small>Link for guests</small><code id="r-link"></code></div>
 <div class="acts"><button type="button" class="btn ghost" data-copy="link">Copy link</button><a class="btn wa" id="wa-link" target="_blank" rel="noopener">Send link on WhatsApp</a><a class="btn ghost" id="r-open" target="_blank" rel="noopener">Open</a></div>
-<div class="box"><small>Passcode</small><span class="pc" id="r-pass"></span></div>
-<div class="acts"><button type="button" class="btn ghost" data-copy="pass">Copy passcode</button><a class="btn wa" id="wa-pass" target="_blank" rel="noopener">Send passcode on WhatsApp</a></div>
-<p style="margin:0;font-size:13px;color:#a99fae">Send the link and passcode as two separate messages.</p>
 </div>
-<div class="panel" id="placeholder"><p class="empty" style="margin:0">Your guest link and passcode will appear here.</p></div>
+<div class="panel" id="placeholder"><p class="empty" style="margin:0">Your guest link will appear here.</p></div>
 </div>
 </div>
 
@@ -125,17 +120,14 @@ $('ownergo').onclick = async () => {
   catch (_) { $('ownererr').textContent = 'That PIN is not right.'; }
   $('ownergo').disabled = false;
 };
-$('pass').value = newCode();
-$('newpass').onclick = () => { $('pass').value = newCode(); };
 
 function showResult(ev) {
   current = ev;
   $('r-title').textContent = ev.g + ' weds ' + ev.b;
   $('r-meta').textContent = [ev.e, ev.w].filter(Boolean).join(' · ') || 'Live stream';
-  $('r-link').textContent = ev.link; $('r-pass').textContent = ev.code; $('r-open').href = ev.link;
+  $('r-link').textContent = ev.link; $('r-open').href = ev.link;
   const intro = 'You are invited to watch ' + ev.g + ' weds ' + ev.b + (ev.e ? ' (' + ev.e + ')' : '') + ' live' + (ev.w ? ' on ' + ev.w : '') + '. Open this link:\n' + ev.link;
   $('wa-link').href = 'https://wa.me/?text=' + encodeURIComponent(intro);
-  $('wa-pass').href = 'https://wa.me/?text=' + encodeURIComponent('Passcode to watch the live stream: ' + ev.code);
   $('result').hidden = false; $('placeholder').hidden = true;
 }
 
@@ -146,13 +138,13 @@ function renderRecent() {
     const li = document.createElement('li');
     const info = document.createElement('div');
     const s = document.createElement('strong'); s.textContent = ev.g + ' weds ' + ev.b;
-    const m = document.createElement('span'); m.textContent = [ev.e, ev.w, 'Passcode ' + ev.code].filter(Boolean).join(' · ');
+    const m = document.createElement('span'); m.textContent = [ev.e, ev.w].filter(Boolean).join(' · ');
     info.append(s, m);
     const acts = document.createElement('div'); acts.className = 'acts';
     const mk = (label, cls, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ' + cls; b.textContent = label; b.onclick = fn; return b; };
     acts.append(
       mk('Show', 'soft', () => { showResult(ev); window.scrollTo({ top: 0, behavior: 'smooth' }); }),
-      mk('Edit', 'soft', () => { editing = ev.link; $('groom').value = ev.g; $('bride').value = ev.b; $('event').value = ev.e || ''; $('when').value = ev.wRaw || ''; $('stream').value = ev.streamText || $('stream').value; $('pass').value = ev.code; window.scrollTo({ top: 0, behavior: 'smooth' }); $('groom').focus(); toast('Change the details, then Create link'); }),
+      mk('Edit', 'soft', () => { editing = ev.link; $('groom').value = ev.g; $('bride').value = ev.b; $('event').value = ev.e || ''; $('when').value = ev.wRaw || ''; $('stream').value = ev.streamText || $('stream').value; window.scrollTo({ top: 0, behavior: 'smooth' }); $('groom').focus(); toast('Change the details, then Create link'); }),
       mk('Remove', 'soft', () => { const l = store.get('msvw-events', []); l.splice(i, 1); store.set('msvw-events', l); renderRecent(); })
     );
     li.append(info, acts);
@@ -164,8 +156,7 @@ $('f').addEventListener('submit', async e => {
   e.preventDefault(); $('err').textContent = '';
   const s = MSVW.parseStream($('stream').value);
   if (!s) { $('err').textContent = 'Paste a YouTube live or video link (or a channel link).'; return; }
-  const code = $('pass').value.replace(/\s/g, '');
-  if (code.length < 4) { $('err').textContent = 'Use a passcode of at least 4 characters.'; return; }
+  const code = '';
   $('make').disabled = true; $('make').textContent = 'Creating…';
   try {
     const ev = { g: $('groom').value.trim(), b: $('bride').value.trim(), e: $('event').value, wRaw: $('when').value, w: fmtWhen($('when').value), code, streamText: $('stream').value.trim() };
@@ -174,14 +165,14 @@ $('f').addEventListener('submit', async e => {
     store.set('msvw-stream', ev.streamText);
     const list = store.get('msvw-events', []).filter(x => x.link !== editing && !(x.g === ev.g && x.b === ev.b && x.e === ev.e)); editing = null;
     list.unshift(ev); store.set('msvw-events', list.slice(0, 30));
-    showResult(ev); renderRecent(); $('pass').value = newCode(); toast('Link created');
+    showResult(ev); renderRecent(); toast('Link created');
   } catch (_) { $('err').textContent = 'Could not create the link on this browser. Please try Chrome.'; }
   $('make').disabled = false; $('make').textContent = 'Create link';
 });
 
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-copy]'); if (!b || !current) return;
-  const text = b.dataset.copy === 'link' ? current.link : current.code;
+  const text = current.link;
   try { await navigator.clipboard.writeText(text); toast('Copied'); }
   catch (_) { prompt('Copy this:', text); }
 });
