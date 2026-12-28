@@ -41,18 +41,18 @@ input:focus{outline:none;border-color:var(--accent)}
 .player .yt iframe{width:100%;height:100%}
 .player .hidden{visibility:hidden}
 .waitnote{position:absolute;left:10px;top:10px;max-width:calc(100% - 20px);z-index:3;background:rgba(10,10,12,.72);color:#fff;border-radius:12px;padding:6px 8px 6px 12px;font-size:13px;line-height:1.4;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.checkbtn{position:absolute;right:48px;bottom:19px;z-index:4;border:0;border-radius:999px;background:#fff;color:#16121a;font:700 13px inherit;padding:0 14px;height:34px;min-width:108px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.35)}
-.brandtag{position:absolute;left:0;top:0;width:calc(100% - 150px);height:58px;z-index:5;display:flex;align-items:center;gap:10px;padding:0 16px;background:linear-gradient(#0c0c0e 84%,rgba(12,12,14,0));color:#fff;cursor:default}
-.brandtag i{flex:none;width:34px;height:34px;border-radius:10px;background:var(--accent);display:grid;place-items:center;transform:rotate(-8deg)}
-.brandtag b{display:block;font-weight:800;font-size:15px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.brandtag small{display:block;font-size:12px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.checkbtn{position:absolute;right:62px;bottom:15px;z-index:4;border:0;border-radius:999px;background:#fff;color:#16121a;font:700 13px inherit;padding:0 14px;height:34px;min-width:108px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.brandtag{position:absolute;left:12px;top:12px;z-index:5;display:flex;align-items:center;gap:8px;max-width:calc(100% - 24px);padding:5px 12px 5px 5px;border-radius:999px;background:rgba(10,10,12,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;pointer-events:none}
+.brandtag i{flex:none;width:26px;height:26px;border-radius:8px;background:var(--accent);display:grid;place-items:center;transform:rotate(-8deg)}
+.brandtag i svg{width:12px;height:12px}
+.brandtag b{display:block;font-weight:800;font-size:13px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brandtag small{display:none}
 .brandtag span{min-width:0}
-.livetag{position:absolute;right:48px;bottom:19px;z-index:4;height:34px;min-width:108px;border-radius:999px;background:#e5242b;color:#fff;font:800 13px inherit;letter-spacing:.08em;display:flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 4px 12px rgba(0,0,0,.35);cursor:default}
+.livetag{position:absolute;right:62px;bottom:15px;z-index:4;height:34px;min-width:108px;border-radius:999px;background:#e5242b;color:#fff;font:800 13px inherit;letter-spacing:.08em;display:flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 4px 12px rgba(0,0,0,.35);cursor:default}
 .livetag::before{content:'';width:8px;height:8px;border-radius:50%;background:#fff}
-@media (max-width:560px){.brandtag{height:50px;width:calc(100% - 110px);padding:0 10px}.brandtag i{width:28px;height:28px}.brandtag b{font-size:13px}.brandtag small{font-size:11px}}
-.fsbtn{position:absolute;right:12px;bottom:62px;z-index:5;width:40px;height:40px;border:0;border-radius:50%;background:rgba(10,10,12,.7);color:#fff;display:grid;place-items:center;cursor:pointer}
+@media (max-width:560px){.brandtag{left:8px;top:8px;padding:4px 10px 4px 4px}.brandtag i{width:22px;height:22px}.brandtag b{font-size:12px}}
+.fsbtn{position:absolute;right:12px;bottom:12px;z-index:5;width:40px;height:40px;border:0;border-radius:50%;background:rgba(10,10,12,.7);color:#fff;display:grid;place-items:center;cursor:pointer}
 .player.fakefull{position:fixed;inset:0;z-index:1000;margin:0;border-radius:0;aspect-ratio:auto;width:100vw;height:100vh;height:100dvh}
-.player:fullscreen .fsbtn,.player.fakefull .fsbtn{bottom:70px}
 .promocover{z-index:3;cursor:default;pointer-events:none;transition:opacity .6s}.promocover.gone{opacity:0;pointer-events:none}
 .promoshield{position:absolute;inset:0;z-index:2;cursor:pointer}
 .sndbtn{position:absolute;left:12px;bottom:12px;z-index:5;width:40px;height:40px;border:0;border-radius:50%;background:rgba(10,10,12,.7);color:#fff;display:grid;place-items:center;cursor:pointer}
@@ -167,6 +167,7 @@ function playLive(id) {
     p.getIframe().parentElement.classList.remove('hidden'); brandTag();
     if (!$('player').querySelector('.livetag')) { const lt = document.createElement('div'); lt.className = 'livetag'; lt.textContent = 'LIVE'; $('player').appendChild(lt); }
     withSound(p);
+    liveChrome(p);
     /* watch the stream: if it ends, stops being live, or stays stuck (OBS stopped) for ~40 s, go back to the waiting video */
     let bad = 0; clearInterval(watch);
     watch = setInterval(() => {
@@ -180,8 +181,26 @@ function playLive(id) {
   const backToWaiting = p => {
     if (!live) return; live = false; clearInterval(watch);
     try { p.destroy(); } catch (_) {}
-    $('player').querySelectorAll('.yt,.livetag,.soundpill').forEach(x => x.remove());
+    $('player').querySelectorAll('.yt,.livetag,.soundpill,.promoshield,.sndbtn,.promocover').forEach(x => x.remove());
     waiting = false; startPromo();
+  };
+  /* live stream without YouTube's buttons: a tap turns sound on, our own sound button, and the name card while YouTube's start-up buttons show */
+  const liveChrome = p => {
+    $('player').querySelectorAll('.promoshield,.sndbtn,.promocover').forEach(x => x.remove());
+    const icon = () => { let m = true; try { m = p.isMuted(); } catch (_) {}
+      snd.setAttribute('aria-label', m ? 'Turn sound on' : 'Turn sound off');
+      snd.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/>' + (m ? '<path d="m16 9 5 6M21 9l-5 6"/>' : '<path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>') + '</svg>'; };
+    const on = () => { try { p.unMute(); p.setVolume(100); p.playVideo(); } catch (_) {} $('player').querySelectorAll('.soundpill').forEach(x => x.remove()); icon(); };
+    const shield = document.createElement('div'); shield.className = 'promoshield';
+    shield.onclick = () => { let m = true; try { m = p.isMuted(); } catch (_) {} if (m) on(); else { try { p.playVideo(); } catch (_) {} } };
+    const snd = document.createElement('button'); snd.type = 'button'; snd.className = 'sndbtn';
+    snd.onclick = () => { let m = true; try { m = p.isMuted(); } catch (_) {} if (m) on(); else { try { p.mute(); } catch (_) {} icon(); } };
+    const pc = document.createElement('div'); pc.className = 'card promocover';
+    const nmx = document.createElement('span'); nmx.className = 'names'; const tt = $('title').textContent, ix = tt.indexOf(' weds ');
+    if (ix > 0) { const w = document.createElement('span'); w.className = 'weds'; w.textContent = 'weds'; nmx.append(tt.slice(0, ix), w, tt.slice(ix + 6)); } else nmx.textContent = tt;
+    pc.appendChild(nmx); $('player').append(shield, pc, snd); icon();
+    setTimeout(() => pc.classList.add('gone'), 5500);
+    setTimeout(icon, 1500);
   };
   /* 1. play the promo straight away, with sound if the browser allows */
   const startPromo = () => {
@@ -230,7 +249,7 @@ function playLive(id) {
     if (live || document.hidden) return;
     if (checker) { try { checker.destroy(); } catch (_) {} if (checker.box) checker.box.remove(); checker = null; }
     const [cb, ci] = box('hidden');
-    const c = new YT.Player(ci, { videoId: id, playerVars: Object.assign({}, YTVARS, { mute: 1 }), events: {
+    const c = new YT.Player(ci, { videoId: id, playerVars: Object.assign({}, YTVARS, { mute: 1, controls: 0, disablekb: 1, fs: 0 }), events: {
       onReady: e => { e.target.mute(); e.target.playVideo(); },
       onStateChange: e => { if (live || e.data !== YT.PlayerState.PLAYING) return;
         let vd = {}; try { vd = e.target.getVideoData() || {}; } catch (_) {}
