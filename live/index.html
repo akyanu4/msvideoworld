@@ -207,11 +207,16 @@ function playLive(id) {
     setTimeout(icon, 1500);
     /* YouTube shows its title, channel and buttons whenever the stream pauses, buffers or loses OBS's signal,
        and for a few seconds after it resumes: keep the name card over the player until it has played steadily */
-    let goodSince = 0, first = true;
+    let goodSince = 0, first = true, lastT = 0, lastMove = Date.now();
+    try { lastT = p.getCurrentTime(); } catch (_) {}
     const cv = setInterval(() => {
       if (!pc.isConnected) { clearInterval(cv); return; }
       let st = -2; try { st = p.getPlayerState(); } catch (_) {}
-      if (st === 1) {
+      let t = 0; try { t = p.getCurrentTime(); } catch (_) {}
+      if (t > lastT + 0.2) { lastT = t; lastMove = Date.now(); }
+      /* the picture has not moved for 30 s: OBS is off, go back to the waiting video */
+      if (Date.now() - lastMove > 30000) { clearInterval(cv); backToWaiting(p); return; }
+      if (st === 1 && Date.now() - lastMove < 1500) {
         if (!goodSince) goodSince = Date.now();
         if (Date.now() - goodSince > (first ? 5500 : 4000)) { pc.classList.add('gone'); first = false; }
       } else { goodSince = 0; if (!first) sub.hidden = false; pc.classList.remove("gone"); }
@@ -291,6 +296,7 @@ function playLive(id) {
   /* 2. a muted, hidden player checks the stream now and every 45 s; when it plays, switch to it with sound */
   function check() {
     if (live || document.hidden) return;
+    if (checker && checker.confirming) return;   /* still making sure the stream really plays */
     if (checker) { try { checker.destroy(); } catch (_) {} if (checker.box) checker.box.remove(); checker = null; }
     const [cb, ci] = box('hidden');
     const ev = { events: {
@@ -298,7 +304,16 @@ function playLive(id) {
       onStateChange: e => { if (live || e.data !== YT.PlayerState.PLAYING) return;
         let vd = {}; try { vd = e.target.getVideoData() || {}; } catch (_) {}
         if (vd.isLive === false) { drop(); return; }   /* a past recording, not live: keep the waiting video */
-        checker = null; goLive(c); },
+        /* when OBS is off YouTube still plays a few buffered seconds, then stalls: only switch once the picture keeps moving */
+        if (c.confirming) return; c.confirming = true;
+        let t0 = 0; try { t0 = c.getCurrentTime(); } catch (_) {}
+        setTimeout(() => {
+          c.confirming = false;
+          if (live || checker !== c) return;
+          let st = -2, t1 = 0; try { st = c.getPlayerState(); t1 = c.getCurrentTime(); } catch (_) {}
+          if (st === 1 && t1 - t0 >= 2.5) { checker = null; goLive(c); }
+          else drop();
+        }, 4500); },
       onError: () => drop() } };
     let c;
     if (id.startsWith('c:')) {
