@@ -281,13 +281,20 @@ function playLive(id) {
     if (live || document.hidden) return;
     if (checker) { try { checker.destroy(); } catch (_) {} if (checker.box) checker.box.remove(); checker = null; }
     const [cb, ci] = box('hidden');
-    const c = new YT.Player(ci, { videoId: id, playerVars: Object.assign({}, YTVARS, { mute: 1, controls: 0, disablekb: 1, fs: 0 }), events: {
+    const ev = { events: {
       onReady: e => { e.target.mute(); e.target.playVideo(); },
       onStateChange: e => { if (live || e.data !== YT.PlayerState.PLAYING) return;
         let vd = {}; try { vd = e.target.getVideoData() || {}; } catch (_) {}
         if (vd.isLive === false) { drop(); return; }   /* a past recording, not live: keep the waiting video */
         checker = null; goLive(c); },
-      onError: () => drop() } });
+      onError: () => drop() } };
+    let c;
+    if (id.startsWith('c:')) {
+      /* a channel link: always whatever is live on the channel right now, in the same no-buttons player */
+      const f = document.createElement('iframe'); f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.referrerPolicy = 'strict-origin-when-cross-origin';
+      f.src = 'https://www.youtube.com/embed/live_stream?channel=' + encodeURIComponent(id.slice(2)) + '&enablejsapi=1&autoplay=1&mute=1&controls=0&disablekb=1&fs=0&playsinline=1&rel=0&iv_load_policy=3&origin=' + encodeURIComponent(location.origin);
+      ci.replaceWith(f); c = new YT.Player(f, ev);
+    } else c = new YT.Player(ci, Object.assign({ videoId: id, playerVars: Object.assign({}, YTVARS, { mute: 1, controls: 0, disablekb: 1, fs: 0 }) }, ev));
     const drop = () => { try { c.destroy(); } catch (_) {} cb.remove(); if (checker === c) checker = null; };
     c.box = cb; checker = c;
   }
@@ -317,8 +324,8 @@ function show(d) {
     $('player').replaceChildren(f); };
   let started = false;
   const load = () => { if (started) return; started = true;
-    if (d.s.kind !== 'video') { plainIframe(); return; }
-    withYT(() => playLive(d.s.id), plainIframe); };
+    if (d.s.kind !== 'video' && d.s.kind !== 'channel') { plainIframe(); return; }
+    withYT(() => playLive(d.s.kind === 'channel' ? 'c:' + d.s.id : d.s.id), plainIframe); };
   const card = document.createElement('button'); card.type = 'button'; card.className = 'card'; card.setAttribute('aria-label', 'Watch ' + $('title').textContent + ' live');
   const nm = document.createElement('span'); nm.className = 'names';
   if (d.g && d.b) { nm.append(d.g); const w = document.createElement('span'); w.className = 'weds'; w.textContent = 'weds'; nm.append(w, d.b); } else nm.textContent = $('title').textContent;
