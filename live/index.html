@@ -54,6 +54,7 @@ input:focus{outline:none;border-color:var(--accent)}
 .fsbtn{position:absolute;right:12px;bottom:12px;z-index:5;width:40px;height:40px;border:0;border-radius:50%;background:rgba(10,10,12,.7);color:#fff;display:grid;place-items:center;cursor:pointer}
 .player.fakefull{position:fixed;inset:0;z-index:1000;margin:0;border-radius:0;aspect-ratio:auto;width:100vw;height:100vh;height:100dvh}
 .promocover{z-index:3;cursor:default;pointer-events:none}.promocover.gone{opacity:0;transition:opacity .6s}
+.promovid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;display:block}
 .promoshield{position:absolute;inset:0;z-index:2;cursor:pointer}
 .sndbtn{position:absolute;left:12px;bottom:12px;z-index:5;width:40px;height:40px;border:0;border-radius:50%;background:rgba(10,10,12,.7);color:#fff;display:grid;place-items:center;cursor:pointer}
 .soundpill{position:absolute;left:50%;bottom:56px;transform:translateX(-50%);z-index:4;border:0;border-radius:999px;background:#fff;color:#16121a;font:800 15px inherit;padding:10px 18px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.35)}
@@ -114,6 +115,8 @@ const $ = id => document.getElementById(id);
 if (!/^[\w-]{30,}$/.test(token)) { $('locked').hidden = true; $('bad').hidden = false; }
 
 const PROMO = 'DR9gwzN1JoA';
+const GENERAL_FILM = 'DR9gwzN1JoA';
+const PROMO_MP4 = 'https://streaming-services-ten.vercel.app/media/promo.mp4';
 const YTVARS = { autoplay: 1, rel: 0, playsinline: 1, fs: 0, iv_load_policy: 3 };
 let ytLoading = null;
 function withYT(ok, fail) {
@@ -205,6 +208,35 @@ function playLive(id) {
   /* 1. play the promo straight away, with sound if the browser allows */
   const startPromo = () => {
     if (promo || live) return;
+    if (PROMO === GENERAL_FILM) {
+      /* our own advert as a plain video file: no YouTube buttons, title or "More videos" can ever appear */
+      const [, vi] = box('promo');
+      const v = document.createElement('video'); v.className = 'promovid';
+      v.src = PROMO_MP4; v.poster = PROMO_MP4.replace(/\.mp4$/, '.jpg'); v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto';
+      vi.replaceWith(v);
+      promo = { isMuted: () => v.muted, mute: () => { v.muted = true; }, unMute: () => { v.muted = false; }, setVolume: () => { v.volume = 1; },
+        playVideo: () => { const r = v.play(); if (r) r.catch(() => {}); }, pauseVideo: () => v.pause(), stopVideo: () => v.pause(),
+        destroy: () => { v.pause(); v.removeAttribute('src'); v.load(); }, getCurrentTime: () => v.currentTime, getDuration: () => v.duration || 0, seekTo: t => { v.currentTime = t; } };
+      const snd = document.createElement('button'); snd.type = 'button'; snd.className = 'sndbtn';
+      const icon = () => { const m = v.muted; snd.setAttribute('aria-label', m ? 'Turn sound on' : 'Turn sound off');
+        snd.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/>' + (m ? '<path d="m16 9 5 6M21 9l-5 6"/>' : '<path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>') + '</svg>'; };
+      const on = () => { v.muted = false; v.volume = 1; promo.playVideo(); $('player').querySelectorAll('.soundpill').forEach(x => x.remove()); icon(); };
+      snd.onclick = () => { if (v.muted) on(); else { v.muted = true; icon(); } };
+      const shield = document.createElement('div'); shield.className = 'promoshield'; shield.onclick = () => { if (v.muted) on(); else promo.playVideo(); };
+      v.addEventListener('volumechange', icon);
+      $('player').append(shield, snd);
+      v.muted = false;
+      const first = v.play();
+      const fallback = () => { v.muted = true; promo.playVideo(); icon(); soundPill(promo); };
+      if (first) first.then(icon).catch(fallback); else icon();
+      note = document.createElement('div'); note.className = 'waitnote';
+      const msg = document.createElement('span'); msg.textContent = 'Live stream starts soon. Showing a film meanwhile.';
+      const again = document.createElement('button'); again.type = 'button'; again.textContent = 'Check now'; again.onclick = check;
+      again.className = 'checkbtn'; note.append(msg); $('player').append(note, again);
+      setTimeout(() => { note.remove(); }, 6000);
+      timer = setInterval(check, 30000);
+      check(); return;
+    }
     const [, pi] = box('promo');
     let playing = false;
     promo = new YT.Player(pi, { videoId: PROMO, playerVars: Object.assign({}, YTVARS, { controls: 0, disablekb: 1, fs: 0, modestbranding: 1 }), events: {
