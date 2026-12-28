@@ -147,7 +147,7 @@ function box(cls) { const b = document.createElement('div'); b.className = 'yt' 
 /* Try the stream; if it is not playing within a few seconds, play the promo and keep checking. */
 function playLive(id) {
   $('player').replaceChildren();
-  let live = false, promo = null, timer = null, checker = null, note = null;
+  let live = false, promo = null, timer = null, checker = null, note = null, watch = null;
   const soundPill = p => {
     setTimeout(() => { $('player').querySelectorAll('.soundpill').forEach(x => x.remove());
       try { if (!p.isMuted()) return; } catch (_) { return; }
@@ -164,6 +164,21 @@ function playLive(id) {
     p.getIframe().parentElement.classList.remove('hidden'); brandTag();
     if (!$('player').querySelector('.livetag')) { const lt = document.createElement('div'); lt.className = 'livetag'; lt.textContent = 'LIVE'; $('player').appendChild(lt); }
     withSound(p);
+    /* watch the stream: if it ends, stops being live, or stays stuck (OBS stopped) for ~40 s, go back to the waiting video */
+    let bad = 0; clearInterval(watch);
+    watch = setInterval(() => {
+      if (!live) { clearInterval(watch); return; }
+      let st = -2, vd = {}; try { st = p.getPlayerState(); vd = p.getVideoData() || {}; } catch (_) {}
+      if (vd.isLive === false || st === 0) { backToWaiting(p); return; }
+      bad = (st === 3 || st === -1 || st === -2 || st === 5) ? bad + 1 : 0;
+      if (bad >= 4) backToWaiting(p);
+    }, 10000);
+  };
+  const backToWaiting = p => {
+    if (!live) return; live = false; clearInterval(watch);
+    try { p.destroy(); } catch (_) {}
+    $('player').querySelectorAll('.yt,.livetag,.soundpill').forEach(x => x.remove());
+    waiting = false; startPromo();
   };
   /* 1. play the promo straight away, with sound if the browser allows */
   const startPromo = () => {
@@ -179,7 +194,7 @@ function playLive(id) {
     const again = document.createElement('button'); again.type = 'button'; again.textContent = 'Check now'; again.onclick = check;
     again.className = 'checkbtn'; note.append(msg); $('player').append(note, again);
     setTimeout(() => { note.remove(); }, 6000);
-    timer = setInterval(check, 45000);
+    timer = setInterval(check, 30000);
     check();
   };
   /* 2. a muted, hidden player checks the stream now and every 45 s; when it plays, switch to it with sound */
@@ -189,7 +204,12 @@ function playLive(id) {
     const [cb, ci] = box('hidden');
     const c = new YT.Player(ci, { videoId: id, playerVars: Object.assign({}, YTVARS, { mute: 1 }), events: {
       onReady: e => { e.target.mute(); e.target.playVideo(); },
-      onStateChange: e => { if (!live && e.data === YT.PlayerState.PLAYING) { checker = null; goLive(c); } } } });
+      onStateChange: e => { if (live || e.data !== YT.PlayerState.PLAYING) return;
+        let vd = {}; try { vd = e.target.getVideoData() || {}; } catch (_) {}
+        if (vd.isLive === false) { drop(); return; }   /* a past recording, not live: keep the waiting video */
+        checker = null; goLive(c); },
+      onError: () => drop() } });
+    const drop = () => { try { c.destroy(); } catch (_) {} cb.remove(); if (checker === c) checker = null; };
     c.box = cb; checker = c;
   }
   startPromo();
