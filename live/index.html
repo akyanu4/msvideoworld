@@ -55,6 +55,7 @@ input:focus{outline:none;border-color:var(--accent)}
 .player.fakefull{position:fixed;inset:0;z-index:1000;margin:0;border-radius:0;aspect-ratio:auto;width:100vw;height:100vh;height:100dvh}
 .promocover{z-index:3;cursor:default;pointer-events:none}.promocover.gone{opacity:0;transition:opacity .6s}
 .promovid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;display:block}
+.coversub{display:block;margin-top:10px;font-size:14px;font-weight:600;opacity:.8}
 .promoshield{position:absolute;inset:0;z-index:2;cursor:pointer}
 .sndbtn{position:absolute;left:12px;bottom:12px;z-index:5;width:40px;height:40px;border:0;border-radius:50%;background:rgba(10,10,12,.7);color:#fff;display:grid;place-items:center;cursor:pointer}
 .soundpill{position:absolute;left:50%;bottom:56px;transform:translateX(-50%);z-index:4;border:0;border-radius:999px;background:#fff;color:#16121a;font:800 15px inherit;padding:10px 18px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.35)}
@@ -201,9 +202,20 @@ function playLive(id) {
     const pc = document.createElement('div'); pc.className = 'card promocover';
     const nmx = document.createElement('span'); nmx.className = 'names'; const tt = $('title').textContent, ix = tt.indexOf(' weds ');
     if (ix > 0) { const w = document.createElement('span'); w.className = 'weds'; w.textContent = 'weds'; nmx.append(tt.slice(0, ix), w, tt.slice(ix + 6)); } else nmx.textContent = tt;
-    pc.appendChild(nmx); $('player').append(shield, pc, snd); icon();
-    setTimeout(() => pc.classList.add('gone'), 5500);
+    const sub = document.createElement('span'); sub.className = 'coversub'; sub.textContent = 'The live stream will continue in a moment'; sub.hidden = true;
+    pc.append(nmx, sub); $('player').append(shield, pc, snd); icon();
     setTimeout(icon, 1500);
+    /* YouTube shows its title, channel and buttons whenever the stream pauses, buffers or loses OBS's signal,
+       and for a few seconds after it resumes: keep the name card over the player until it has played steadily */
+    let goodSince = 0, first = true;
+    const cv = setInterval(() => {
+      if (!pc.isConnected) { clearInterval(cv); return; }
+      let st = -2; try { st = p.getPlayerState(); } catch (_) {}
+      if (st === 1) {
+        if (!goodSince) goodSince = Date.now();
+        if (Date.now() - goodSince > (first ? 5500 : 4000)) { pc.classList.add('gone'); first = false; }
+      } else { goodSince = 0; if (!first) sub.hidden = false; pc.classList.remove("gone"); }
+    }, 400);
   };
   /* 1. play the promo straight away, with sound if the browser allows */
   const startPromo = () => {
