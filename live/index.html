@@ -234,7 +234,7 @@ function playLive(id) {
       wait(); }
     /* loop by jumping back to the start just before the end, so YouTube never reaches its end screen */
     const loopT = setInterval(() => { if (!promo || !$('player').contains(pc)) { clearInterval(loopT); return; }
-      try { const d = promo.getDuration(), t = promo.getCurrentTime(); if (d > 5 && t > d - 2) { promo.seekTo(0, true); promo.playVideo(); } } catch (_) {} }, 200);
+      try { const d = promo.getDuration(), t = promo.getCurrentTime(); if (d > 5 && t > d - 2) { cover(); promo.seekTo(0, true); promo.playVideo(); uncover(); } } catch (_) {} }, 200);
     sndIcon(); $('player').append(shield, pc, snd);
     note = document.createElement('div'); note.className = 'waitnote';
     const msg = document.createElement('span'); msg.textContent = 'Live stream starts soon. Showing our film meanwhile.';
