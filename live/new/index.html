@@ -49,8 +49,9 @@ const go = stream => {
   const q = new URLSearchParams(STUDIO); if (stream) q.set('stream', stream);
   location.replace(TARGET + '#' + q.toString());
 };
-const saved = read('msvw-stream');
-if (saved || !DEFAULT_STREAM) go(saved);
+/* every event follows the studio's current stream, kept up to date by the streaming site */
+const saved = 'studio:msvw';
+if (true) go(saved);
 else {
   document.getElementById('msg').textContent = 'Enter the owner PIN once, then you will go to the live event page with your stream filled in.';
   document.getElementById('ownerbox').hidden = false;
