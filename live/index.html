@@ -209,7 +209,10 @@ function playLive(id) {
     pc.appendChild(nmx);
     let unc = null;
     function cover() { clearTimeout(unc); pc.classList.remove('gone'); }
-    function uncover() { clearTimeout(unc); unc = setTimeout(() => pc.classList.add('gone'), 3200); }
+    function uncover() { clearTimeout(unc); const t0 = Date.now();
+      const wait = () => { let t = 0; try { t = promo.getCurrentTime(); } catch (_) {}
+        if (t >= 5.5 || Date.now() - t0 > 9000) pc.classList.add('gone'); else unc = setTimeout(wait, 250); };
+      wait(); }
     /* loop by jumping back to the start just before the end, so YouTube never reaches its end screen */
     const loopT = setInterval(() => { if (!promo || !$('player').contains(pc)) { clearInterval(loopT); return; }
       try { const d = promo.getDuration(), t = promo.getCurrentTime(); if (d > 3 && t > d - 0.9) { promo.seekTo(0, true); promo.playVideo(); } } catch (_) {} }, 250);
