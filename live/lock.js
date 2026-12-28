@@ -27,7 +27,7 @@ window.MSVW = (() => {
   /* Accepts a YouTube video link or id, or a channel link or id (UC...). */
   function parseStream(text) {
     const t = (text || '').trim();
-    let m = t.match(/(?:youtube\.com\/(?:live\/|watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/);
+    let m = t.match(/(?:youtube\.com\/(?:live\/|watch\?(?:.*&)?v=|embed\/|shorts\/|video\/)|youtu\.be\/)([\w-]{11})/);
     if (m) return { kind: 'video', id: m[1] };
     m = t.match(/youtube\.com\/channel\/(UC[\w-]{22})/) || t.match(/^(UC[\w-]{22})$/);
     if (m) return { kind: 'channel', id: m[1] };
