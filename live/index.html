@@ -53,6 +53,8 @@ input:focus{outline:none;border-color:var(--accent)}
 .fsbtn{position:absolute;right:12px;bottom:62px;z-index:5;width:40px;height:40px;border:0;border-radius:50%;background:rgba(10,10,12,.7);color:#fff;display:grid;place-items:center;cursor:pointer}
 .player.fakefull{position:fixed;inset:0;z-index:1000;margin:0;border-radius:0;aspect-ratio:auto;width:100vw;height:100vh;height:100dvh}
 .player:fullscreen .fsbtn,.player.fakefull .fsbtn{bottom:70px}
+.promoshield{position:absolute;inset:0;z-index:2;cursor:pointer}
+.sndbtn{position:absolute;left:12px;bottom:12px;z-index:5;width:40px;height:40px;border:0;border-radius:50%;background:rgba(10,10,12,.7);color:#fff;display:grid;place-items:center;cursor:pointer}
 .soundpill{position:absolute;left:50%;bottom:56px;transform:translateX(-50%);z-index:4;border:0;border-radius:999px;background:#fff;color:#16121a;font:800 15px inherit;padding:10px 18px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.35)}
 .waitnote{gap:8px}.waitnote span{flex:1 1 160px}.waitnote button{border:0;border-radius:999px;background:#fff;color:#16121a;font:700 13px inherit;padding:6px 12px;cursor:pointer;min-height:32px}
 .card{position:absolute;inset:0;border:0;padding:0;margin:0;cursor:pointer;color:#fff;font:inherit;text-align:center;background:radial-gradient(90% 90% at 50% 20%,#7a1f4f,#2a0f22 60%,#16121a);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;overflow:hidden}
@@ -159,7 +161,7 @@ function playLive(id) {
   const goLive = p => {
     live = true; clearInterval(timer);
     if (promo) { try { promo.destroy(); } catch (_) {} promo = null; }
-    $('player').querySelectorAll('.checkbtn,.waitnote,.promo,.soundpill').forEach(x => x.remove());
+    $('player').querySelectorAll('.checkbtn,.waitnote,.promo,.soundpill,.promoshield,.sndbtn').forEach(x => x.remove());
     $('player').querySelectorAll('.yt').forEach(b => { if (!b.contains(p.getIframe())) b.remove(); });
     p.getIframe().parentElement.classList.remove('hidden'); brandTag();
     if (!$('player').querySelector('.livetag')) { const lt = document.createElement('div'); lt.className = 'livetag'; lt.textContent = 'LIVE'; $('player').appendChild(lt); }
@@ -185,10 +187,21 @@ function playLive(id) {
     if (promo || live) return;
     const [, pi] = box('promo');
     let playing = false;
-    promo = new YT.Player(pi, { videoId: PROMO, playerVars: Object.assign({}, YTVARS, { loop: 1, playlist: PROMO }), events: {
+    promo = new YT.Player(pi, { videoId: PROMO, playerVars: Object.assign({}, YTVARS, { loop: 1, playlist: PROMO, controls: 0, disablekb: 1 }), events: {
       onReady: e => { e.target.unMute(); e.target.setVolume(100); e.target.playVideo();
         setTimeout(() => { if (!playing && promo === e.target) { e.target.mute(); e.target.playVideo(); soundPill(e.target); } }, 2500); },
-      onStateChange: e => { if (e.data === YT.PlayerState.PLAYING) { playing = true; soundPill(e.target); } } } });
+      onStateChange: e => { if (e.data === YT.PlayerState.PLAYING) { playing = true; soundPill(e.target); sndIcon(); }
+        /* never stop on YouTube's end or pause screens (they show "More videos"): keep looping */
+        if ((e.data === 0 || e.data === 2) && !document.hidden && promo === e.target) { try { e.target.seekTo(e.data === 0 ? 0 : e.target.getCurrentTime(), true); e.target.playVideo(); } catch (_) {} } } } });
+    /* taps never reach YouTube, so its pause screen and "More videos" row can't appear; a tap only turns sound on */
+    const shield = document.createElement('div'); shield.className = 'promoshield';
+    shield.onclick = () => { try { if (promo.isMuted()) { promo.unMute(); promo.setVolume(100); promo.playVideo(); $('player').querySelectorAll('.soundpill').forEach(x => x.remove()); } } catch (_) {} sndIcon(); };
+    const snd = document.createElement('button'); snd.type = 'button'; snd.className = 'sndbtn';
+    const sndIcon = () => { let m = true; try { m = promo.isMuted(); } catch (_) {}
+      snd.setAttribute('aria-label', m ? 'Turn sound on' : 'Turn sound off');
+      snd.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/>' + (m ? '<path d="m16 9 5 6M21 9l-5 6"/>' : '<path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>') + '</svg>'; };
+    snd.onclick = () => { try { if (promo.isMuted()) { promo.unMute(); promo.setVolume(100); promo.playVideo(); $('player').querySelectorAll('.soundpill').forEach(x => x.remove()); } else promo.mute(); } catch (_) {} sndIcon(); };
+    sndIcon(); $('player').append(shield, snd);
     note = document.createElement('div'); note.className = 'waitnote';
     const msg = document.createElement('span'); msg.textContent = 'Live stream starts soon. Showing our film meanwhile.';
     const again = document.createElement('button'); again.type = 'button'; again.textContent = 'Check now'; again.onclick = check;
